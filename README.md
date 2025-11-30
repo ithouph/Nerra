@@ -1,4 +1,4 @@
-# MS Shop - Modern Store Management System
+# Nerra - Modern Store Management System
 
 A modern desktop and web application for managing stores built with **Next.js**, **Electron**, **Supabase**, and **Tailwind CSS**.
 
@@ -19,7 +19,7 @@ A modern desktop and web application for managing stores built with **Next.js**,
 ## Project Structure
 
 ```
-ms-shop-desktop/
+nerra-desktop/
 ├── src/
 │   ├── components/         # Reusable React components
 │   ├── lib/
@@ -60,7 +60,7 @@ ms-shop-desktop/
 1. Clone the repository:
 ```bash
 git clone <repo-url>
-cd ms-shop-desktop
+cd nerra-desktop
 ```
 
 2. Install dependencies:
