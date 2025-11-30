@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { Chrome, Loader2, ArrowRight, Sparkles } from 'lucide-react'
 import { useAppStore } from '@/hooks/useAppStore'
@@ -12,6 +12,14 @@ export default function AuthPage() {
   const { theme } = useAppStore()
   const [loading, setLoading] = useState<'google' | 'guest' | null>(null)
   const [error, setError] = useState<string | null>(null)
+
+  // Redirect if already authenticated
+  useEffect(() => {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('auth-token') : null
+    if (token) {
+      router.push('/dashboard')
+    }
+  }, [router])
 
   const handleGoogleSignIn = async () => {
     setLoading('google')
@@ -35,19 +43,18 @@ export default function AuthPage() {
     try {
       const guestToken = 'guest_' + Date.now()
       
-      // Set in localStorage
+      // Set in localStorage (client-side)
       localStorage.setItem('auth-token', guestToken)
       
-      // Set cookie with proper formatting
-      const expiryDate = new Date()
-      expiryDate.setTime(expiryDate.getTime() + (24 * 60 * 60 * 1000))
-      document.cookie = `auth-token=${guestToken}; expires=${expiryDate.toUTCString()}; path=/; SameSite=Lax`
+      // Set in cookie (server-side middleware)
+      const maxAge = 24 * 60 * 60 // 24 hours in seconds
+      document.cookie = `auth-token=${guestToken}; max-age=${maxAge}; path=/; SameSite=Lax`
       
-      // Small delay to ensure cookie is set before redirect
-      await new Promise(resolve => setTimeout(resolve, 50))
+      // Wait for cookie to be set
+      await new Promise(resolve => setTimeout(resolve, 100))
       
-      // Redirect to dashboard
-      await router.push('/dashboard')
+      // Navigate to dashboard
+      router.push('/dashboard')
     } catch (err) {
       console.error('Guest login error:', err)
       setError('Failed to sign in as guest. Please try again.')
@@ -136,6 +143,7 @@ export default function AuthPage() {
               whileTap={{ scale: 0.98 }}
               onClick={handleGoogleSignIn}
               disabled={loading !== null}
+              type="button"
               className="w-full py-3 px-4 rounded-lg font-medium transition flex items-center justify-center gap-2 disabled:opacity-50 bg-blue-600 hover:bg-blue-700 text-white"
             >
               {loading === 'google' ? (
@@ -158,6 +166,7 @@ export default function AuthPage() {
               whileTap={{ scale: 0.98 }}
               onClick={handleGuestLogin}
               disabled={loading !== null}
+              type="button"
               className={`w-full py-3 px-4 rounded-lg font-medium transition flex items-center justify-center gap-2 disabled:opacity-50 ${
                 theme === 'dark'
                   ? 'bg-gray-800 hover:bg-gray-700 text-white'

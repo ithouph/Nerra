@@ -4,10 +4,10 @@ export function middleware(request: NextRequest) {
   const token = request.cookies.get('auth-token')?.value
   const { pathname } = request.nextUrl
 
-  // Public pages
+  // Public pages that don't require authentication
   const publicPages = ['/', '/access/auth', '/access/callback', '/access/signup']
   
-  // Protected pages
+  // Protected pages that require authentication
   const protectedPages = ['/dashboard', '/products', '/clients', '/sales', '/invoices', '/debts', '/stock', '/statistics', '/settings']
 
   const isPublic = publicPages.includes(pathname)
@@ -18,7 +18,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL('/access/auth', request.url))
   }
 
-  // If logged in and trying to access auth page, redirect to dashboard
+  // If logged in and trying to access auth pages, redirect to dashboard
   if ((pathname === '/access/auth' || pathname === '/access/signup') && token) {
     return NextResponse.redirect(new URL('/dashboard', request.url))
   }
