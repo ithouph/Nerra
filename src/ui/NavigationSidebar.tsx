@@ -16,14 +16,14 @@ import {
 } from 'lucide-react'
 
 const menuItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: Home },
-  { href: '/products', label: 'Products', icon: Package },
-  { href: '/clients', label: 'Clients', icon: Users },
-  { href: '/sales', label: 'Sales', icon: ShoppingCart },
-  { href: '/invoices', label: 'Invoices', icon: FileText },
-  { href: '/debts', label: 'Debts', icon: AlertCircle },
+  { href: '/app', label: 'Dashboard', icon: Home },
+  { href: '/app/inventory/products', label: 'Products', icon: Package },
+  { href: '/app/inventory/clients', label: 'Clients', icon: Users },
+  { href: '/app/sales', label: 'Sales', icon: ShoppingCart },
+  { href: '/app/sales/invoices', label: 'Invoices', icon: FileText },
+  { href: '/app/finance', label: 'Debts', icon: AlertCircle },
   { href: '/statistics', label: 'Analytics', icon: BarChart3 },
-  { href: '/settings', label: 'Settings', icon: Settings },
+  { href: '/app/admin/settings', label: 'Settings', icon: Settings },
 ]
 
 export function NavigationSidebar() {
@@ -32,7 +32,7 @@ export function NavigationSidebar() {
 
   const handleLogout = () => {
     localStorage.removeItem('auth-token')
-    router.push('/access/auth')
+    router.push('/auth')
   }
 
   return (

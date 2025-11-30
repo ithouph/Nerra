@@ -13,7 +13,7 @@ export default function SettingsPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/access/auth')
+      router.push('/auth')
       return
     }
 
@@ -42,7 +42,7 @@ export default function SettingsPage() {
 
   const handleLogout = () => {
     localStorage.clear()
-    router.push('/access/auth')
+    router.push('/auth')
   }
 
   const themeOptions = [

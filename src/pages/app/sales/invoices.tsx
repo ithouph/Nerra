@@ -17,7 +17,7 @@ export default function InvoicesPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/access/auth')
+      router.push('/auth')
       return
     }
     setInvoices(storage.getInvoices())

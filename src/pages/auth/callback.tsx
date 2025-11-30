@@ -13,7 +13,7 @@ export default function Callback() {
       if (!token) {
         localStorage.setItem('auth-token', 'authenticated_' + Date.now())
       }
-      router.push('/dashboard')
+      router.push('/app')
     }, 1500)
 
     return () => clearTimeout(timer)

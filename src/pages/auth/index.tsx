@@ -17,7 +17,7 @@ export default function AuthPage() {
   useEffect(() => {
     const token = typeof window !== 'undefined' ? localStorage.getItem('auth-token') : null
     if (token) {
-      router.push('/dashboard')
+      router.push('/app')
     }
   }, [router])
 
@@ -54,7 +54,7 @@ export default function AuthPage() {
       await new Promise(resolve => setTimeout(resolve, 100))
       
       // Navigate to dashboard
-      router.push('/dashboard')
+      router.push('/app')
     } catch (err) {
       console.error('Guest login error:', err)
       setError('Failed to sign in as guest. Please try again.')

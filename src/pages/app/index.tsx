@@ -21,7 +21,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/access/auth')
+      router.push('/auth')
       return
     }
 
@@ -77,9 +77,9 @@ export default function DashboardPage() {
             <h2 className="text-lg font-semibold mb-6 text-gray-900 dark:text-white">Quick Actions</h2>
             <div className="space-y-3">
               {[
-                { label: 'Add Product', href: '/products' },
-                { label: 'Add Client', href: '/clients' },
-                { label: 'Create Invoice', href: '/invoices' },
+                { label: 'Add Product', href: '/app/inventory/products' },
+                { label: 'Add Client', href: '/app/inventory/clients' },
+                { label: 'Create Invoice', href: '/app/sales/invoices' },
               ].map((action) => (
                 <Link key={action.label} href={action.href}>
                   <motion.button whileHover={{ x: 2 }} className={`w-full text-left py-3 px-4 rounded-lg transition flex items-center justify-between group ${theme === 'dark' ? 'hover:bg-gray-700/50' : 'hover:bg-gray-50'}`}>

@@ -19,7 +19,7 @@ export default function StatisticsPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/access/auth')
+      router.push('/auth')
       return
     }
 

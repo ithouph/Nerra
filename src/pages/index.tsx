@@ -13,7 +13,7 @@ export default function Home() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (token) {
-      router.push('/dashboard')
+      router.push('/app')
     }
   }, [router])
 

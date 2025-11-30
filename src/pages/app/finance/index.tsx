@@ -18,7 +18,7 @@ export default function DebtsPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/access/auth')
+      router.push('/auth')
       return
     }
     const allDebts = storage.getDebts()
