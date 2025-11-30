@@ -51,7 +51,7 @@ export default function SettingsPage() {
 
         {/* About */}
         <div className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6`}>
-          <h2 className="text-2xl font-bold mb-4">About MS Shop</h2>
+          <h2 className="text-2xl font-bold mb-4">About Nerra</h2>
           <div className={`space-y-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
             <p>
               <strong>Version:</strong> 1.0.0

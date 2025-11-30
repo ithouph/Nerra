@@ -56,7 +56,7 @@ export default function Products() {
       <header className={`${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow`}>
         <div className="max-w-7xl mx-auto px-4 py-6 flex justify-between items-center">
           <Link href="/dashboard">
-            <h1 className="text-3xl font-bold text-blue-600 cursor-pointer">MS Shop</h1>
+            <h1 className="text-3xl font-bold text-blue-600 cursor-pointer">Nerra</h1>
           </Link>
           <div className="flex items-center gap-4">
             <ThemeSwitch />

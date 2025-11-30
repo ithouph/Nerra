@@ -51,11 +51,12 @@ export function NavBar() {
         }`}
       >
         {/* Logo */}
-        <div className="p-6 border-b border-gray-700">
+        <div className="p-6 border-b border-gray-700 bg-gradient-to-br from-blue-600 to-purple-600">
           <Link href="/dashboard">
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent cursor-pointer">
-              MS Shop
+            <h1 className="text-2xl font-bold text-white cursor-pointer drop-shadow-lg">
+              ✨ Nerra
             </h1>
+            <p className="text-xs text-blue-100 mt-1">Store Management</p>
           </Link>
         </div>
 
@@ -98,14 +99,12 @@ export function NavBar() {
 
       {/* Mobile Header */}
       <div
-        className={`lg:hidden fixed top-0 left-0 right-0 h-16 ${
-          theme === 'dark' ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'
-        } border-b shadow-sm z-40`}
+        className={`lg:hidden fixed top-0 left-0 right-0 h-16 bg-gradient-to-r from-blue-600 to-purple-600 border-b border-blue-700 shadow-lg z-40`}
       >
         <div className="flex items-center justify-between px-4 h-full">
           <Link href="/dashboard">
-            <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent cursor-pointer">
-              MS Shop
+            <h1 className="text-xl font-bold text-white cursor-pointer">
+              ✨ Nerra
             </h1>
           </Link>
           <button

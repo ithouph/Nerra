@@ -54,7 +54,7 @@ export default function Home() {
       <header className={`${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow`}>
         <div className="max-w-7xl mx-auto px-4 py-6 flex justify-between items-center">
           <div>
-            <h1 className="text-3xl font-bold text-blue-600">MS Shop</h1>
+            <h1 className="text-3xl font-bold text-blue-600">Nerra</h1>
             <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Store Management System</p>
           </div>
           <div className="flex items-center gap-4">

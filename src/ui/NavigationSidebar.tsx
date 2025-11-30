@@ -43,7 +43,7 @@ export function NavigationSidebar() {
     >
       {/* Logo */}
       <div className="p-6 border-b border-gray-700">
-        <h1 className="text-2xl font-bold text-blue-600">MS Shop</h1>
+        <h1 className="text-2xl font-bold text-blue-600">Nerra</h1>
       </div>
 
       {/* Menu Items */}

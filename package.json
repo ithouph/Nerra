@@ -1,5 +1,5 @@
 {
-  "name": "ms-shop-desktop",
+  "name": "nerra-desktop",
   "version": "1.0.0",
   "description": "Modern store management app with Next.js, Electron, and Supabase",
   "main": "electron/main.js",
