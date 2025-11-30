@@ -79,7 +79,7 @@ export default function Home() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.4 }}
             >
-              <Link href="/access/login">
+              <Link href="/access/auth">
                 <button className="w-full px-8 py-3 rounded-lg font-medium bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-2 transition">
                   Continue <ArrowRight size={18} />
                 </button>

@@ -8,12 +8,18 @@ export interface User {
 }
 
 export async function signInWithGoogle() {
-  if (!supabase) return null
+  if (!supabase) {
+    const guestToken = 'guest_' + Date.now()
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('auth-token', guestToken)
+    }
+    return { data: null, error: null }
+  }
   
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
-      redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : undefined,
+      redirectTo: typeof window !== 'undefined' ? `${window.location.origin}/access/callback` : undefined,
     },
   })
 

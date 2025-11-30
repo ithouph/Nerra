@@ -14,18 +14,29 @@ export default function LoginPage() {
 
   const handleGoogleSignIn = async () => {
     setLoading('google')
-    const result = await signInWithGoogle()
-    if (result?.error) {
-      alert('Sign in failed: ' + result.error.message)
+    try {
+      const result = await signInWithGoogle()
+      if (result?.error) {
+        alert('Sign in failed: ' + result.error.message)
+        setLoading(null)
+      }
+      // Google OAuth will handle redirect
+    } catch (err) {
+      console.error('Google sign in error:', err)
+      setLoading(null)
     }
-    setLoading(null)
   }
 
-  const handleGuestLogin = () => {
+  const handleGuestLogin = async () => {
     setLoading('guest')
-    const guestToken = 'guest_' + Date.now()
-    localStorage.setItem('auth-token', guestToken)
-    router.push('/dashboard')
+    try {
+      const guestToken = 'guest_' + Date.now()
+      localStorage.setItem('auth-token', guestToken)
+      await router.push('/dashboard')
+    } catch (err) {
+      console.error('Guest login error:', err)
+      setLoading(null)
+    }
   }
 
   return (
