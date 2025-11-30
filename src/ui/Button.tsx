@@ -32,7 +32,7 @@ export function Button({
   }
 
   const variantClasses = {
-    primary: 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-lg',
+    primary: 'bg-gradient-to-r from-blue-600 to-blue-500 text-white hover:shadow-lg',
     secondary: theme === 'dark' ? 'bg-gray-700 text-white hover:bg-gray-600' : 'bg-gray-200 text-gray-900 hover:bg-gray-300',
     danger: 'bg-red-600 text-white hover:bg-red-700',
     ghost: theme === 'dark' ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-100',

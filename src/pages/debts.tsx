@@ -57,9 +57,9 @@ export default function DebtsPage() {
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-blue-200' : 'text-blue-700'}`}>Total Debtors</p>
             <p className={`text-3xl font-bold ${theme === 'dark' ? 'text-white' : 'text-blue-900'}`}>{debts.length}</p>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gradient-to-br from-purple-900 to-purple-800' : 'bg-gradient-to-br from-purple-50 to-purple-100'} shadow-md p-6 border-2 border-purple-300 dark:border-purple-700`}>
-            <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-purple-200' : 'text-purple-700'}`}>Average Debt</p>
-            <p className={`text-3xl font-bold ${theme === 'dark' ? 'text-white' : 'text-purple-900'}`}>${debts.length > 0 ? (totalDebts / debts.length).toFixed(2) : '0.00'}</p>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gradient-to-br from-blue-900 to-blue-800' : 'bg-gradient-to-br from-blue-50 to-blue-100'} shadow-md p-6 border-2 border-blue-300 dark:border-blue-700`}>
+            <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-blue-200' : 'text-blue-700'}`}>Average Debt</p>
+            <p className={`text-3xl font-bold ${theme === 'dark' ? 'text-white' : 'text-blue-900'}`}>${debts.length > 0 ? (totalDebts / debts.length).toFixed(2) : '0.00'}</p>
           </motion.div>
         </div>
 

@@ -55,11 +55,11 @@ export default function Home() {
       <motion.header initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className={`${theme === 'dark' ? 'bg-gray-800/50' : 'bg-gray-50/50'} backdrop-blur-xl border-b ${theme === 'dark' ? 'border-gray-700/50' : 'border-gray-200/50'}`}>
         <div className="max-w-7xl mx-auto px-4 py-6 flex justify-between items-center">
           <Link href="/dashboard" className="flex items-center gap-2 cursor-pointer group">
-            <div className="p-2.5 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl group-hover:shadow-lg group-hover:shadow-blue-500/30 transition">
+            <div className="p-2.5 bg-gradient-to-br from-blue-600 to-blue-500 rounded-xl group-hover:shadow-lg group-hover:shadow-blue-500/30 transition">
               <Sparkles className="text-white" size={24} />
             </div>
             <div>
-              <h1 className="text-2xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Nerra</h1>
+              <h1 className="text-2xl font-black bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">Nerra</h1>
               <p className={`text-xs font-medium ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Dashboard</p>
             </div>
           </Link>
@@ -129,9 +129,9 @@ function StatsCard({ icon: Icon, title, value, color, theme, delay }: StatsCardP
       icon: 'text-blue-600',
     },
     purple: {
-      bg: theme === 'dark' ? 'from-purple-900/20 to-purple-800/20' : 'from-purple-50 to-purple-100/50',
-      border: theme === 'dark' ? 'border-purple-700/30' : 'border-purple-200/50',
-      icon: 'text-purple-600',
+      bg: theme === 'dark' ? 'from-purple-900/20 to-purple-800/20' : 'from-blue-50 to-blue-100/50',
+      border: theme === 'dark' ? 'border-blue-700/30' : 'border-purple-200/50',
+      icon: 'text-blue-600',
     },
     green: {
       bg: theme === 'dark' ? 'from-green-900/20 to-green-800/20' : 'from-green-50 to-green-100/50',

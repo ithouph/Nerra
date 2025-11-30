@@ -68,7 +68,7 @@ export default function SettingsPage() {
         {/* Tabs */}
         <div className={`rounded-2xl backdrop-blur-xl p-6 border mb-8 flex gap-2 flex-wrap ${theme === 'dark' ? 'bg-gray-800/50 border-gray-700/50' : 'bg-white/50 border-gray-200/50'}`}>
           {tabs.map((tab) => (
-            <motion.button key={tab.id} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setActiveTab(tab.id)} className={`px-6 py-3 rounded-xl font-semibold transition ${activeTab === tab.id ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg' : theme === 'dark' ? 'bg-gray-700/50 text-gray-300 hover:bg-gray-700' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
+            <motion.button key={tab.id} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => setActiveTab(tab.id)} className={`px-6 py-3 rounded-xl font-semibold transition ${activeTab === tab.id ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg' : theme === 'dark' ? 'bg-gray-700/50 text-gray-300 hover:bg-gray-700' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>
               {tab.label}
             </motion.button>
           ))}
@@ -84,7 +84,7 @@ export default function SettingsPage() {
                   const isSelected = themeMode === option.id
                   const IconComponent = option.icon
                   return (
-                    <motion.button key={option.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.1 }} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => handleModeChange(option.id)} className={`p-6 rounded-2xl border-2 transition flex flex-col items-center gap-3 cursor-pointer ${isSelected ? 'border-blue-600 bg-gradient-to-br from-blue-600/20 to-purple-600/20' : theme === 'dark' ? 'border-gray-600 bg-gray-700/30 hover:border-gray-500' : 'border-gray-300 bg-gray-100/50 hover:border-gray-400'}`}>
+                    <motion.button key={option.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: idx * 0.1 }} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => handleModeChange(option.id)} className={`p-6 rounded-2xl border-2 transition flex flex-col items-center gap-3 cursor-pointer ${isSelected ? 'border-blue-600 bg-gradient-to-br from-blue-600/20 to-blue-600/20' : theme === 'dark' ? 'border-gray-600 bg-gray-700/30 hover:border-gray-500' : 'border-gray-300 bg-gray-100/50 hover:border-gray-400'}`}>
                       <IconComponent size={32} className={isSelected ? 'text-blue-600' : theme === 'dark' ? 'text-gray-400' : 'text-gray-600'} />
                       <div className="text-center">
                         <p className={`font-bold ${isSelected ? 'text-blue-600' : theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>{option.label}</p>

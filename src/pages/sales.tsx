@@ -76,7 +76,7 @@ export default function SalesPage() {
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
               Average Sale
             </p>
-            <p className="text-3xl font-bold text-purple-600">
+            <p className="text-3xl font-bold text-blue-600">
               ${sales.length > 0 ? (totalRevenue / sales.length).toFixed(2) : '0.00'}
             </p>
           </motion.div>

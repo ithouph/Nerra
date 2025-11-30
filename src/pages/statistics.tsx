@@ -51,7 +51,7 @@ export default function StatisticsPage() {
           <StatCard theme={theme} title="Total Sales" value={stats.totalSales} color="green" />
           <StatCard theme={theme} title="Total Invoices" value={stats.totalInvoices} color="orange" />
           <StatCard theme={theme} title="Pending Debts" value={stats.totalDebts} color="red" />
-          <div className={`rounded-xl ${theme === 'dark' ? 'bg-gradient-to-br from-blue-900 to-purple-900' : 'bg-gradient-to-br from-blue-50 to-purple-50'} shadow-md p-6`}>
+          <div className={`rounded-xl ${theme === 'dark' ? 'bg-gradient-to-br from-blue-900 to-purple-900' : 'bg-gradient-to-br from-blue-50 to-blue-50'} shadow-md p-6`}>
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-blue-200' : 'text-blue-700'}`}>
               Total Revenue
             </p>
@@ -97,7 +97,7 @@ interface StatCardProps {
 function StatCard({ theme, title, value, color }: StatCardProps) {
   const colorClasses: Record<string, string> = {
     blue: theme === 'dark' ? 'bg-blue-900' : 'bg-blue-50',
-    purple: theme === 'dark' ? 'bg-purple-900' : 'bg-purple-50',
+    purple: theme === 'dark' ? 'bg-purple-900' : 'bg-blue-50',
     green: theme === 'dark' ? 'bg-green-900' : 'bg-green-50',
     orange: theme === 'dark' ? 'bg-orange-900' : 'bg-orange-50',
     red: theme === 'dark' ? 'bg-red-900' : 'bg-red-50',

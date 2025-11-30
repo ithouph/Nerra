@@ -41,7 +41,7 @@ export function PageLoadingBar({ children }: { children: React.ReactNode }) {
 function LoadingBar() {
   return (
     <motion.div
-      className="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500 z-50"
+      className="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-500 z-50"
       initial={{ scaleX: 0, transformOrigin: '0%' }}
       animate={{ scaleX: 1 }}
       transition={{ duration: 0.5, ease: 'easeInOut' }}

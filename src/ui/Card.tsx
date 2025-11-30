@@ -39,7 +39,7 @@ export function StatCard({
 
   const colorMap: Record<string, string> = {
     blue: theme === 'dark' ? 'bg-blue-900' : 'bg-blue-50',
-    purple: theme === 'dark' ? 'bg-purple-900' : 'bg-purple-50',
+    purple: theme === 'dark' ? 'bg-blue-900' : 'bg-blue-50',
     green: theme === 'dark' ? 'bg-green-900' : 'bg-green-50',
     red: theme === 'dark' ? 'bg-red-900' : 'bg-red-50',
     orange: theme === 'dark' ? 'bg-orange-900' : 'bg-orange-50',
@@ -47,7 +47,7 @@ export function StatCard({
 
   const textColorMap: Record<string, string> = {
     blue: 'text-blue-600 dark:text-blue-300',
-    purple: 'text-purple-600 dark:text-purple-300',
+    purple: 'text-blue-600 dark:text-blue-300',
     green: 'text-green-600 dark:text-green-300',
     red: 'text-red-600 dark:text-red-300',
     orange: 'text-orange-600 dark:text-orange-300',

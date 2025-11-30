@@ -24,7 +24,7 @@ export default function LoginPage() {
       {/* Animated background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className={`absolute top-0 right-0 w-96 h-96 rounded-full mix-blend-multiply filter blur-3xl opacity-20 ${theme === 'dark' ? 'bg-blue-500' : 'bg-blue-200'}`}></div>
-        <div className={`absolute bottom-0 left-0 w-96 h-96 rounded-full mix-blend-multiply filter blur-3xl opacity-20 ${theme === 'dark' ? 'bg-purple-500' : 'bg-purple-200'}`}></div>
+        <div className={`absolute bottom-0 left-0 w-96 h-96 rounded-full mix-blend-multiply filter blur-3xl opacity-20 ${theme === 'dark' ? 'bg-blue-500' : 'bg-purple-200'}`}></div>
       </div>
 
       <div className="w-full max-w-7xl px-4 relative z-10">
@@ -35,10 +35,10 @@ export default function LoginPage() {
               {/* Logo + Title */}
               <div>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl">
+                  <div className="p-3 bg-gradient-to-br from-blue-600 to-blue-500 rounded-2xl">
                     <Sparkles className="text-white" size={28} />
                   </div>
-                  <h1 className="text-4xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  <h1 className="text-4xl font-black bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">
                     Nerra
                   </h1>
                 </div>
@@ -75,7 +75,7 @@ export default function LoginPage() {
                   { value: '24/7', label: 'Support' },
                 ].map((stat, i) => (
                   <div key={i}>
-                    <p className="text-2xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">{stat.value}</p>
+                    <p className="text-2xl font-black bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">{stat.value}</p>
                     <p className={`text-xs font-medium ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>{stat.label}</p>
                   </div>
                 ))}
@@ -89,10 +89,10 @@ export default function LoginPage() {
               {/* Mobile Logo */}
               <div className="text-center mb-8 lg:hidden">
                 <div className="flex items-center justify-center gap-2 mb-4">
-                  <div className="p-2 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl">
+                  <div className="p-2 bg-gradient-to-br from-blue-600 to-blue-500 rounded-xl">
                     <Sparkles className="text-white" size={24} />
                   </div>
-                  <h1 className="text-3xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  <h1 className="text-3xl font-black bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">
                     Nerra
                   </h1>
                 </div>
@@ -117,7 +117,7 @@ export default function LoginPage() {
                 whileTap={{ scale: 0.98 }}
                 onClick={handleGoogleSignIn}
                 disabled={loading}
-                className="w-full py-4 px-4 rounded-2xl font-bold transition flex items-center justify-center gap-3 disabled:opacity-50 bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-xl hover:shadow-blue-500/30"
+                className="w-full py-4 px-4 rounded-2xl font-bold transition flex items-center justify-center gap-3 disabled:opacity-50 bg-gradient-to-r from-blue-600 to-blue-500 text-white hover:shadow-xl hover:shadow-blue-500/30"
               >
                 {loading ? (
                   <>

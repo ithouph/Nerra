@@ -51,7 +51,7 @@ export function NavBar() {
         }`}
       >
         {/* Logo */}
-        <div className="p-6 border-b border-gray-700 bg-gradient-to-br from-blue-600 to-purple-600">
+        <div className="p-6 border-b border-gray-700 bg-gradient-to-br from-blue-600 to-blue-500">
           <Link href="/dashboard">
             <h1 className="text-2xl font-bold text-white cursor-pointer drop-shadow-lg">
               ✨ Nerra
@@ -71,7 +71,7 @@ export function NavBar() {
                 <div
                   className={`flex items-center gap-3 px-4 py-3 rounded-lg transition cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
+                      ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg'
                       : theme === 'dark'
                         ? 'text-gray-300 hover:bg-gray-700'
                         : 'text-gray-700 hover:bg-gray-100'
@@ -99,7 +99,7 @@ export function NavBar() {
 
       {/* Mobile Header */}
       <div
-        className={`lg:hidden fixed top-0 left-0 right-0 h-16 bg-gradient-to-r from-blue-600 to-purple-600 border-b border-blue-700 shadow-lg z-40`}
+        className={`lg:hidden fixed top-0 left-0 right-0 h-16 bg-gradient-to-r from-blue-600 to-blue-500 border-b border-blue-700 shadow-lg z-40`}
       >
         <div className="flex items-center justify-between px-4 h-full">
           <Link href="/dashboard">
