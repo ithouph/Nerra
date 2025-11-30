@@ -1,16 +1,14 @@
 import { useState, useEffect } from 'react'
-import { BarChart3, Users, ShoppingCart, AlertCircle, LogOut } from 'lucide-react'
-import { ThemeToggle } from '@/components/ThemeToggle'
+import { useRouter } from 'next/router'
 import { useAppStore } from '@/store/app'
 import { storage } from '@/lib/storage'
-import { isSupabaseAvailable } from '@/lib/supabase'
-import Link from 'next/link'
-import { useRouter } from 'next/router'
+import { DashboardLayout } from '@/components/layouts/DashboardLayout'
+import { BarChart3, Users, ShoppingCart, AlertCircle } from 'lucide-react'
+import { motion } from 'framer-motion'
 
-export default function Dashboard() {
+export default function DashboardPage() {
   const router = useRouter()
   const { theme } = useAppStore()
-  const [online, setOnline] = useState(true)
   const [stats, setStats] = useState({
     products: 0,
     clients: 0,
@@ -36,141 +34,66 @@ export default function Dashboard() {
       sales: sales.length,
       debts: debts.length,
     })
-
-    const checkOnline = () => setOnline(isSupabaseAvailable())
-    checkOnline()
-    window.addEventListener('online', checkOnline)
-    window.addEventListener('offline', checkOnline)
-
-    return () => {
-      window.removeEventListener('online', checkOnline)
-      window.removeEventListener('offline', checkOnline)
-    }
   }, [router])
 
-  const handleLogout = () => {
-    localStorage.removeItem('auth-token')
-    router.push('/auth/login')
-  }
-
   return (
-    <div className={`min-h-screen ${theme === 'dark' ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'}`}>
-      <header className={`${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow`}>
-        <div className="max-w-7xl mx-auto px-4 py-6 flex justify-between items-center">
-          <div>
-            <h1 className="text-3xl font-bold text-blue-600">MS Shop</h1>
-            <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Dashboard</p>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              <div className={`w-3 h-3 rounded-full ${online ? 'bg-green-500' : 'bg-red-500'}`}></div>
-              <span className="text-sm">{online ? 'Online' : 'Offline'}</span>
-            </div>
-            <ThemeToggle />
-            <button
-              onClick={handleLogout}
-              className="p-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition"
-              title="Logout"
-            >
-              <LogOut size={20} />
-            </button>
-          </div>
+    <DashboardLayout>
+      <div>
+        {/* Welcome Section */}
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold mb-2">Welcome Back</h1>
+          <p className={theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}>
+            Here's what happening with your store today
+          </p>
         </div>
-      </header>
 
-      <main className="max-w-7xl mx-auto px-4 py-8">
+        {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <StatsCard
-            icon={ShoppingCart}
-            title="Products"
-            value={stats.products}
-            color="blue"
-            theme={theme}
-          />
-          <StatsCard
-            icon={Users}
-            title="Clients"
-            value={stats.clients}
-            color="purple"
-            theme={theme}
-          />
-          <StatsCard
-            icon={BarChart3}
-            title="Sales"
-            value={stats.sales}
-            color="green"
-            theme={theme}
-          />
-          <StatsCard
-            icon={AlertCircle}
-            title="Debts"
-            value={stats.debts}
-            color="red"
-            theme={theme}
-          />
+          {[
+            { icon: ShoppingCart, title: 'Products', value: stats.products, color: 'blue' },
+            { icon: Users, title: 'Clients', value: stats.clients, color: 'purple' },
+            { icon: BarChart3, title: 'Sales', value: stats.sales, color: 'green' },
+            { icon: AlertCircle, title: 'Debts', value: stats.debts, color: 'red' },
+          ].map((card, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 }}
+              className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6 hover:shadow-lg transition`}
+            >
+              <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${
+                {
+                  blue: 'bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-300',
+                  purple: 'bg-purple-100 text-purple-600 dark:bg-purple-900 dark:text-purple-300',
+                  green: 'bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-300',
+                  red: 'bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-300',
+                }[card.color]
+              }`}>
+                <card.icon size={24} />
+              </div>
+              <p className={`text-sm font-medium mb-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+                {card.title}
+              </p>
+              <p className="text-3xl font-bold">{card.value}</p>
+            </motion.div>
+          ))}
         </div>
 
-        <div className={`rounded-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6`}>
-          <h2 className="text-xl font-bold mb-4">Quick Actions</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <ActionButton href="/products" label="Products" theme={theme} />
-            <ActionButton href="/clients" label="Clients" theme={theme} />
-            <ActionButton href="/sales" label="Sales" theme={theme} />
-            <ActionButton href="/invoices" label="Invoices" theme={theme} />
-            <ActionButton href="/debts" label="Debts" theme={theme} />
-            <ActionButton href="/stock" label="Stock" theme={theme} />
-            <ActionButton href="/statistics" label="Statistics" theme={theme} />
-            <ActionButton href="/settings" label="Settings" theme={theme} />
-          </div>
+        {/* Quick Start */}
+        <div className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6`}>
+          <h2 className="text-2xl font-bold mb-4">Quick Start</h2>
+          <p className={`mb-4 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            Get started by:
+          </p>
+          <ul className={`space-y-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+            <li>✅ Set up your Supabase project (follow SUPABASE_SETUP.md)</li>
+            <li>✅ Add your API keys to .env.local</li>
+            <li>✅ Start adding products and clients</li>
+            <li>✅ Track sales and invoices in real-time</li>
+          </ul>
         </div>
-      </main>
-    </div>
-  )
-}
-
-interface StatsCardProps {
-  icon: React.ComponentType<any>
-  title: string
-  value: number
-  color: string
-  theme: string
-}
-
-function StatsCard({ icon: Icon, title, value, color, theme }: StatsCardProps) {
-  const colorMap: Record<string, string> = {
-    blue: 'bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300',
-    purple: 'bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300',
-    green: 'bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300',
-    red: 'bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-300',
-  }
-
-  return (
-    <div className={`rounded-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6`}>
-      <div className={`${colorMap[color] || colorMap.blue} w-12 h-12 rounded-lg flex items-center justify-center mb-4`}>
-        <Icon size={24} />
       </div>
-      <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>{title}</p>
-      <p className="text-3xl font-bold">{value}</p>
-    </div>
-  )
-}
-
-interface ActionButtonProps {
-  href: string
-  label: string
-  theme: string
-}
-
-function ActionButton({ href, label, theme }: ActionButtonProps) {
-  return (
-    <Link href={href}>
-      <div className={`p-3 rounded-lg text-center font-medium transition cursor-pointer ${
-        theme === 'dark'
-          ? 'bg-gray-700 hover:bg-gray-600 text-white'
-          : 'bg-gray-100 hover:bg-gray-200 text-gray-900'
-      }`}>
-        {label}
-      </div>
-    </Link>
+    </DashboardLayout>
   )
 }

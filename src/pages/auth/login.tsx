@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useRouter } from 'next/router'
-import { Chrome, Mail } from 'lucide-react'
+import { Chrome, Mail, Loader2 } from 'lucide-react'
 import { useAppStore } from '@/store/app'
 import { signInWithGoogle } from '@/lib/auth'
+import { AuthLayout } from '@/components/layouts/AuthLayout'
 
-export default function Login() {
+export default function LoginPage() {
   const router = useRouter()
   const { theme } = useAppStore()
   const [loading, setLoading] = useState(false)
@@ -22,39 +23,48 @@ export default function Login() {
 
   const handleEmailSignIn = (e: React.FormEvent) => {
     e.preventDefault()
-    // Store credentials in session for demo
+    setLoading(true)
     if (email && password) {
-      localStorage.setItem('auth-token', 'demo-token')
+      localStorage.setItem('auth-token', 'demo-token-' + Date.now())
       router.push('/dashboard')
     }
+    setLoading(false)
   }
 
   return (
-    <div className={`min-h-screen ${theme === 'dark' ? 'bg-gray-900' : 'bg-gradient-to-br from-blue-50 to-indigo-100'} flex items-center justify-center p-4`}>
-      <div className={`w-full max-w-md rounded-2xl shadow-xl p-8 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
+    <AuthLayout>
+      <div className={`w-full max-w-md rounded-2xl shadow-2xl p-8 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
         {/* Logo */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-blue-600 mb-2">MS Shop</h1>
-          <p className={`${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Store Management System</p>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
+            MS Shop
+          </h1>
+          <p className={`${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            Modern Store Management System
+          </p>
         </div>
 
         {/* Google Sign In */}
         <button
           onClick={handleGoogleSignIn}
           disabled={loading}
-          className="w-full mb-6 py-3 px-4 rounded-lg border-2 border-blue-600 text-blue-600 font-semibold hover:bg-blue-50 dark:hover:bg-gray-700 transition flex items-center justify-center gap-2"
+          className="w-full mb-6 py-3 px-4 rounded-lg border-2 border-blue-600 text-blue-600 font-semibold hover:bg-blue-50 dark:hover:bg-gray-700 transition flex items-center justify-center gap-2 disabled:opacity-50"
         >
-          <Chrome size={20} />
+          {loading ? (
+            <Loader2 size={20} className="animate-spin" />
+          ) : (
+            <Chrome size={20} />
+          )}
           {loading ? 'Signing in...' : 'Sign in with Google'}
         </button>
 
         {/* Divider */}
         <div className="relative mb-6">
-          <div className={`absolute inset-0 flex items-center ${theme === 'dark' ? 'border-gray-700' : 'border-gray-300'}`}>
-            <div className={`w-full border-t ${theme === 'dark' ? 'border-gray-700' : 'border-gray-300'}`}></div>
-          </div>
+          <div className={`absolute inset-0 flex items-center border-t ${theme === 'dark' ? 'border-gray-700' : 'border-gray-300'}`} />
           <div className={`relative flex justify-center text-sm font-medium ${theme === 'dark' ? 'bg-gray-800 text-gray-400' : 'bg-white text-gray-500'}`}>
-            <span className={`px-2 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>Or continue with email</span>
+            <span className={`px-2 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
+              Or continue with email
+            </span>
           </div>
         </div>
 
@@ -70,8 +80,8 @@ export default function Login() {
               onChange={(e) => setEmail(e.target.value)}
               className={`w-full px-4 py-2 rounded-lg border-2 focus:outline-none focus:border-blue-600 transition ${
                 theme === 'dark'
-                  ? 'bg-gray-700 border-gray-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-gray-900'
+                  ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400'
+                  : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-500'
               }`}
               placeholder="you@example.com"
               required
@@ -88,8 +98,8 @@ export default function Login() {
               onChange={(e) => setPassword(e.target.value)}
               className={`w-full px-4 py-2 rounded-lg border-2 focus:outline-none focus:border-blue-600 transition ${
                 theme === 'dark'
-                  ? 'bg-gray-700 border-gray-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-gray-900'
+                  ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400'
+                  : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-500'
               }`}
               placeholder="••••••••"
               required
@@ -98,10 +108,15 @@ export default function Login() {
 
           <button
             type="submit"
-            className="w-full mt-6 py-3 px-4 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2"
+            disabled={loading}
+            className="w-full mt-6 py-3 px-4 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            <Mail size={20} />
-            Sign in with Email
+            {loading ? (
+              <Loader2 size={20} className="animate-spin" />
+            ) : (
+              <Mail size={20} />
+            )}
+            {loading ? 'Signing in...' : 'Sign in with Email'}
           </button>
         </form>
 
@@ -109,17 +124,17 @@ export default function Login() {
         <p className={`text-center mt-6 text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
           Don't have an account?{' '}
           <a href="/auth/signup" className="text-blue-600 hover:underline font-semibold">
-            Sign up
+            Create one
           </a>
         </p>
 
         {/* Demo Info */}
         <div className={`mt-6 p-4 rounded-lg ${theme === 'dark' ? 'bg-gray-700' : 'bg-blue-50'}`}>
           <p className={`text-xs ${theme === 'dark' ? 'text-gray-300' : 'text-blue-700'}`}>
-            Demo: Use any email/password to test. Data syncs with Supabase when online.
+            💡 Demo: Use any email/password. Data syncs with Supabase when configured.
           </p>
         </div>
       </div>
-    </div>
+    </AuthLayout>
   )
 }

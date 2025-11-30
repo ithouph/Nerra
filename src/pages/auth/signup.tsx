@@ -1,29 +1,38 @@
 import { useState } from 'react'
 import { useRouter } from 'next/router'
 import { useAppStore } from '@/store/app'
+import { AuthLayout } from '@/components/layouts/AuthLayout'
+import { Loader2 } from 'lucide-react'
 
-export default function Signup() {
+export default function SignupPage() {
   const router = useRouter()
   const { theme } = useAppStore()
+  const [loading, setLoading] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault()
+    setLoading(true)
     if (email && password && name) {
-      localStorage.setItem('auth-token', 'demo-token')
+      localStorage.setItem('auth-token', 'demo-token-' + Date.now())
       localStorage.setItem('user-name', name)
       router.push('/dashboard')
     }
+    setLoading(false)
   }
 
   return (
-    <div className={`min-h-screen ${theme === 'dark' ? 'bg-gray-900' : 'bg-gradient-to-br from-blue-50 to-indigo-100'} flex items-center justify-center p-4`}>
-      <div className={`w-full max-w-md rounded-2xl shadow-xl p-8 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
+    <AuthLayout>
+      <div className={`w-full max-w-md rounded-2xl shadow-2xl p-8 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-blue-600 mb-2">MS Shop</h1>
-          <p className={`${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Create your account</p>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
+            MS Shop
+          </h1>
+          <p className={`${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            Create Your Account
+          </p>
         </div>
 
         <form onSubmit={handleSignup} className="space-y-4">
@@ -37,8 +46,8 @@ export default function Signup() {
               onChange={(e) => setName(e.target.value)}
               className={`w-full px-4 py-2 rounded-lg border-2 focus:outline-none focus:border-blue-600 transition ${
                 theme === 'dark'
-                  ? 'bg-gray-700 border-gray-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-gray-900'
+                  ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400'
+                  : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-500'
               }`}
               placeholder="Your name"
               required
@@ -55,8 +64,8 @@ export default function Signup() {
               onChange={(e) => setEmail(e.target.value)}
               className={`w-full px-4 py-2 rounded-lg border-2 focus:outline-none focus:border-blue-600 transition ${
                 theme === 'dark'
-                  ? 'bg-gray-700 border-gray-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-gray-900'
+                  ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400'
+                  : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-500'
               }`}
               placeholder="you@example.com"
               required
@@ -73,8 +82,8 @@ export default function Signup() {
               onChange={(e) => setPassword(e.target.value)}
               className={`w-full px-4 py-2 rounded-lg border-2 focus:outline-none focus:border-blue-600 transition ${
                 theme === 'dark'
-                  ? 'bg-gray-700 border-gray-600 text-white'
-                  : 'bg-gray-50 border-gray-300 text-gray-900'
+                  ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400'
+                  : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-500'
               }`}
               placeholder="••••••••"
               required
@@ -83,9 +92,17 @@ export default function Signup() {
 
           <button
             type="submit"
-            className="w-full mt-6 py-3 px-4 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition"
+            disabled={loading}
+            className="w-full mt-6 py-3 px-4 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:opacity-90 transition flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            Create Account
+            {loading ? (
+              <>
+                <Loader2 size={20} className="animate-spin" />
+                Creating Account...
+              </>
+            ) : (
+              'Create Account'
+            )}
           </button>
         </form>
 
@@ -96,6 +113,6 @@ export default function Signup() {
           </a>
         </p>
       </div>
-    </div>
+    </AuthLayout>
   )
 }
