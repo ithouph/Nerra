@@ -1,32 +1,17 @@
 import { useState } from 'react'
-import { useRouter } from 'next/router'
+import { Chrome, Loader2 } from 'lucide-react'
 import { useAppStore } from '@/hooks/useAppStore'
-import { AuthContainer } from '@/ui/AuthContainer'
-import { Loader2, ArrowRight } from 'lucide-react'
+import { signInWithGoogle } from '@/services/auth-service'
 
 export default function SignupPage() {
-  const router = useRouter()
-  const { theme, setUser } = useAppStore()
+  const { theme } = useAppStore()
   const [loading, setLoading] = useState(false)
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [name, setName] = useState('')
 
-  const handleSignup = (e: React.FormEvent) => {
-    e.preventDefault()
+  const handleGoogleSignUp = async () => {
     setLoading(true)
-    if (email && password && name) {
-      setUser({
-        id: Date.now().toString(),
-        email,
-        name,
-      })
-      localStorage.setItem('auth-token', 'demo-token-' + Date.now())
-      localStorage.setItem('user-name', name)
-      
-      setTimeout(() => {
-        router.push('/auth/onboarding')
-      }, 300)
+    const result = await signInWithGoogle()
+    if (result?.error) {
+      alert('Sign up failed: ' + result.error.message)
     }
     setLoading(false)
   }
@@ -54,108 +39,31 @@ export default function SignupPage() {
               Join thousands of store owners managing their business with Nerra
             </p>
 
-            {/* Form */}
-            <form onSubmit={handleSignup} className="space-y-4">
-              <div>
-                <label className={`block text-sm font-semibold mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className={`w-full px-4 py-3 rounded-xl border-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 transition ${
-                    theme === 'dark'
-                      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-gray-600'
-                      : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-gray-300'
-                  }`}
-                  placeholder="John Doe"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className={`block text-sm font-semibold mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={`w-full px-4 py-3 rounded-xl border-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 transition ${
-                    theme === 'dark'
-                      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-gray-600'
-                      : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-gray-300'
-                  }`}
-                  placeholder="you@example.com"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className={`block text-sm font-semibold mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
-                  Password
-                </label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className={`w-full px-4 py-3 rounded-xl border-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 transition ${
-                    theme === 'dark'
-                      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-gray-600'
-                      : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-gray-300'
-                  }`}
-                  placeholder="••••••••"
-                  required
-                />
-                <p className={`text-xs mt-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-500'}`}>
-                  At least 8 characters recommended
-                </p>
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full mt-8 py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:opacity-90 transition flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 size={20} className="animate-spin" />
-                    Creating Account...
-                  </>
-                ) : (
-                  <>
-                    Create Account
-                    <ArrowRight size={20} />
-                  </>
-                )}
-              </button>
-            </form>
-
-            {/* Divider */}
-            <div className={`my-6 border-t ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`} />
+            {/* Google Sign Up */}
+            <button
+              onClick={handleGoogleSignUp}
+              disabled={loading}
+              className="w-full py-4 px-4 rounded-xl font-semibold transition flex items-center justify-center gap-2 disabled:opacity-50 bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:opacity-90 shadow-lg"
+            >
+              {loading ? (
+                <>
+                  <Loader2 size={20} className="animate-spin" />
+                  Creating Account...
+                </>
+              ) : (
+                <>
+                  <Chrome size={20} />
+                  Sign Up with Google
+                </>
+              )}
+            </button>
 
             {/* Sign In Link */}
-            <p className={`text-center text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+            <p className={`text-center text-sm mt-6 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
               Already have an account?{' '}
               <a href="/auth/login" className="text-blue-600 hover:text-blue-700 font-semibold transition">
                 Sign in here
               </a>
-            </p>
-
-            {/* Terms */}
-            <p className={`text-center text-xs mt-6 ${theme === 'dark' ? 'text-gray-500' : 'text-gray-500'}`}>
-              By creating an account, you agree to our{' '}
-              <a href="#" className="text-blue-600 hover:underline">
-                Terms of Service
-              </a>
-            </p>
-          </div>
-
-          {/* Demo Banner */}
-          <div className={`mt-6 text-center p-4 rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-blue-50 border border-blue-200'}`}>
-            <p className={`text-xs ${theme === 'dark' ? 'text-gray-300' : 'text-blue-800'}`}>
-              🎯 <span className="font-semibold">Test Drive:</span> Use any email/password to explore Nerra
             </p>
           </div>
         </div>

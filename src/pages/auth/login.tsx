@@ -1,38 +1,19 @@
 import { useState } from 'react'
 import { useRouter } from 'next/router'
-import { Chrome, Mail, Loader2, Zap, Shield, TrendingUp } from 'lucide-react'
+import { Chrome, Loader2, Zap, Shield, TrendingUp } from 'lucide-react'
 import { useAppStore } from '@/hooks/useAppStore'
 import { signInWithGoogle } from '@/services/auth-service'
-import { AuthContainer } from '@/ui/AuthContainer'
 
 export default function LoginPage() {
   const router = useRouter()
   const { theme } = useAppStore()
   const [loading, setLoading] = useState(false)
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
 
   const handleGoogleSignIn = async () => {
     setLoading(true)
     const result = await signInWithGoogle()
     if (result?.error) {
       alert('Sign in failed: ' + result.error.message)
-    }
-    setLoading(false)
-  }
-
-  const handleEmailSignIn = (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    if (email && password) {
-      const token = localStorage.getItem('auth-token')
-      const prefs = localStorage.getItem('store-preferences')
-      
-      localStorage.setItem('auth-token', 'demo-token-' + Date.now())
-      
-      setTimeout(() => {
-        router.push(prefs ? '/dashboard' : '/auth/onboarding')
-      }, 300)
     }
     setLoading(false)
   }
@@ -141,91 +122,20 @@ export default function LoginPage() {
             <button
               onClick={handleGoogleSignIn}
               disabled={loading}
-              className={`w-full mb-4 py-3 px-4 rounded-xl font-semibold transition flex items-center justify-center gap-2 disabled:opacity-50 ${
-                theme === 'dark'
-                  ? 'bg-gray-700 hover:bg-gray-600 text-white border border-gray-600'
-                  : 'bg-gray-50 hover:bg-gray-100 text-gray-900 border border-gray-200'
-              }`}
+              className="w-full py-4 px-4 rounded-xl font-semibold transition flex items-center justify-center gap-2 disabled:opacity-50 bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:opacity-90 shadow-lg"
             >
               {loading ? (
-                <Loader2 size={20} className="animate-spin" />
+                <>
+                  <Loader2 size={20} className="animate-spin" />
+                  Signing in...
+                </>
               ) : (
-                <Chrome size={20} />
+                <>
+                  <Chrome size={20} />
+                  Sign In with Google
+                </>
               )}
-              {loading ? 'Signing in...' : 'Continue with Google'}
             </button>
-
-            {/* Divider */}
-            <div className="relative mb-6">
-              <div className={`absolute inset-0 flex items-center border-t ${theme === 'dark' ? 'border-gray-700' : 'border-gray-300'}`} />
-              <div className={`relative flex justify-center text-xs font-medium ${theme === 'dark' ? 'bg-gray-800 text-gray-400' : 'bg-white text-gray-500'}`}>
-                <span className={`px-2 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
-                  OR EMAIL
-                </span>
-              </div>
-            </div>
-
-            {/* Email Form */}
-            <form onSubmit={handleEmailSignIn} className="space-y-4">
-              <div>
-                <label className={`block text-sm font-semibold mb-2 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className={`w-full px-4 py-3 rounded-xl border-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 transition ${
-                    theme === 'dark'
-                      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-gray-600'
-                      : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-gray-300'
-                  }`}
-                  placeholder="you@example.com"
-                  required
-                />
-              </div>
-
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className={`block text-sm font-semibold ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
-                    Password
-                  </label>
-                  <a href="#" className="text-sm text-blue-600 hover:text-blue-700 font-medium">
-                    Forgot?
-                  </a>
-                </div>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className={`w-full px-4 py-3 rounded-xl border-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-0 transition ${
-                    theme === 'dark'
-                      ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400 focus:border-gray-600'
-                      : 'bg-gray-50 border-gray-300 text-gray-900 placeholder-gray-400 focus:border-gray-300'
-                  }`}
-                  placeholder="••••••••"
-                  required
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full mt-8 py-3 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold hover:opacity-90 transition flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 size={20} className="animate-spin" />
-                    Signing in...
-                  </>
-                ) : (
-                  <>
-                    <Mail size={20} />
-                    Sign In
-                  </>
-                )}
-              </button>
-            </form>
 
             {/* Sign Up Link */}
             <p className={`text-center mt-6 text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
@@ -234,13 +144,6 @@ export default function LoginPage() {
                 Create one
               </a>
             </p>
-
-            {/* Demo Info */}
-            <div className={`mt-8 p-4 rounded-xl ${theme === 'dark' ? 'bg-gray-700/50' : 'bg-blue-50 border border-blue-200'}`}>
-              <p className={`text-xs ${theme === 'dark' ? 'text-gray-300' : 'text-blue-800'}`}>
-                💡 <span className="font-semibold">Demo Mode:</span> Use any email/password to test. Data syncs with Supabase when configured.
-              </p>
-            </div>
           </div>
         </div>
       </div>
