@@ -1,4 +1,4 @@
--- MS Shop Database Schema
+-- Nerra Database Schema
 -- Copy and paste this entire file into your Supabase SQL Editor
 
 -- Create tables in Supabase

@@ -33,14 +33,14 @@ export async function syncWithSupabase() {
         case 'products':
           await supabase?.from('products').upsert(item.data)
           break
-        case 'clients':
-          await supabase?.from('clients').upsert(item.data)
+        case 'customers':
+          await supabase?.from('customers').upsert(item.data)
           break
-        case 'sales':
-          await supabase?.from('sales').upsert(item.data)
+        case 'transactions':
+          await supabase?.from('transactions').upsert(item.data)
           break
-        case 'debts':
-          await supabase?.from('debts').upsert(item.data)
+        case 'receivables':
+          await supabase?.from('receivables').upsert(item.data)
           break
         case 'invoices':
           await supabase?.from('invoices').upsert(item.data)

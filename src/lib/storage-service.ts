@@ -1,12 +1,12 @@
 import { Product, Client, Sale, Debt, Invoice } from '@/types/models'
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'ms_shop_products',
-  CLIENTS: 'ms_shop_clients',
-  SALES: 'ms_shop_sales',
-  DEBTS: 'ms_shop_debts',
-  INVOICES: 'ms_shop_invoices',
-  SYNC_QUEUE: 'ms_shop_sync_queue',
+  PRODUCTS: 'nerra_products',
+  CUSTOMERS: 'nerra_customers',
+  TRANSACTIONS: 'nerra_transactions',
+  RECEIVABLES: 'nerra_receivables',
+  INVOICES: 'nerra_invoices',
+  SYNC_QUEUE: 'nerra_sync_queue',
 }
 
 export const storage = {
@@ -23,43 +23,43 @@ export const storage = {
     addToSyncQueue('products', products)
   },
 
-  // Clients
+  // Customers (formerly Clients)
   getClients: (): Client[] => {
     if (typeof window === 'undefined') return []
-    const data = localStorage.getItem(STORAGE_KEYS.CLIENTS)
+    const data = localStorage.getItem(STORAGE_KEYS.CUSTOMERS)
     return data ? JSON.parse(data) : []
   },
 
   saveClients: (clients: Client[]) => {
     if (typeof window === 'undefined') return
-    localStorage.setItem(STORAGE_KEYS.CLIENTS, JSON.stringify(clients))
-    addToSyncQueue('clients', clients)
+    localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(clients))
+    addToSyncQueue('customers', clients)
   },
 
-  // Sales
+  // Transactions (formerly Sales)
   getSales: (): Sale[] => {
     if (typeof window === 'undefined') return []
-    const data = localStorage.getItem(STORAGE_KEYS.SALES)
+    const data = localStorage.getItem(STORAGE_KEYS.TRANSACTIONS)
     return data ? JSON.parse(data) : []
   },
 
   saveSales: (sales: Sale[]) => {
     if (typeof window === 'undefined') return
-    localStorage.setItem(STORAGE_KEYS.SALES, JSON.stringify(sales))
-    addToSyncQueue('sales', sales)
+    localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(sales))
+    addToSyncQueue('transactions', sales)
   },
 
-  // Debts
+  // Receivables (formerly Debts)
   getDebts: (): Debt[] => {
     if (typeof window === 'undefined') return []
-    const data = localStorage.getItem(STORAGE_KEYS.DEBTS)
+    const data = localStorage.getItem(STORAGE_KEYS.RECEIVABLES)
     return data ? JSON.parse(data) : []
   },
 
   saveDebts: (debts: Debt[]) => {
     if (typeof window === 'undefined') return
-    localStorage.setItem(STORAGE_KEYS.DEBTS, JSON.stringify(debts))
-    addToSyncQueue('debts', debts)
+    localStorage.setItem(STORAGE_KEYS.RECEIVABLES, JSON.stringify(debts))
+    addToSyncQueue('receivables', debts)
   },
 
   // Invoices
