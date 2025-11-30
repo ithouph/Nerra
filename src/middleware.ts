@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 export function middleware(request: NextRequest) {
-  const token = request.cookies.get('auth-token')?.value
+  const token = request.cookies.get('auth-token')?.value || localStorage?.getItem?.('auth-token')
   const { pathname } = request.nextUrl
 
   // Public pages
-  const publicPages = ['/', '/access/login', '/access/callback', '/access/signup']
+  const publicPages = ['/', '/access/auth', '/access/callback', '/access/signup']
   
   // Protected pages
   const protectedPages = ['/dashboard', '/products', '/clients', '/sales', '/invoices', '/debts', '/stock', '/statistics', '/settings']
@@ -13,13 +13,13 @@ export function middleware(request: NextRequest) {
   const isPublic = publicPages.includes(pathname)
   const isProtected = protectedPages.some(page => pathname.startsWith(page))
 
-  // If trying to access protected page without token, redirect to login
+  // If trying to access protected page without token, redirect to auth
   if (isProtected && !token) {
-    return NextResponse.redirect(new URL('/access/login', request.url))
+    return NextResponse.redirect(new URL('/access/auth', request.url))
   }
 
-  // If logged in and trying to access login page, redirect to dashboard
-  if ((pathname === '/access/login' || pathname === '/access/signup') && token) {
+  // If logged in and trying to access auth page, redirect to dashboard
+  if ((pathname === '/access/auth' || pathname === '/access/signup') && token) {
     return NextResponse.redirect(new URL('/dashboard', request.url))
   }
 

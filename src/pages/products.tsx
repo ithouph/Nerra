@@ -19,7 +19,7 @@ export default function Products() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/access/login')
+      router.push('/access/auth')
       return
     }
     setProducts(storage.getProducts())
@@ -48,7 +48,7 @@ export default function Products() {
 
   const handleLogout = () => {
     localStorage.removeItem('auth-token')
-    router.push('/access/login')
+    router.push('/access/auth')
   }
 
   return (

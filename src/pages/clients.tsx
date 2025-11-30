@@ -23,7 +23,7 @@ export default function ClientsPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/access/login')
+      router.push('/access/auth')
       return
     }
     setClients(storage.getClients())

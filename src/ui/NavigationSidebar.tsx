@@ -32,7 +32,7 @@ export function NavigationSidebar() {
 
   const handleLogout = () => {
     localStorage.removeItem('auth-token')
-    router.push('/access/login')
+    router.push('/access/auth')
   }
 
   return (

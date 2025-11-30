@@ -24,7 +24,7 @@ export default function SalesPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/access/login')
+      router.push('/access/auth')
       return
     }
     const allSales = storage.getSales()

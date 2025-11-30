@@ -7,7 +7,7 @@ import { ThemeSwitch } from '@/ui/ThemeSwitch'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 
-export default function LoginPage() {
+export default function AuthPage() {
   const router = useRouter()
   const { theme } = useAppStore()
   const [loading, setLoading] = useState<'google' | 'guest' | null>(null)
@@ -19,10 +19,11 @@ export default function LoginPage() {
       if (result?.error) {
         alert('Sign in failed: ' + result.error.message)
         setLoading(null)
+      } else {
+        // OAuth will redirect
       }
-      // Google OAuth will handle redirect
     } catch (err) {
-      console.error('Google sign in error:', err)
+      console.error('Auth error:', err)
       setLoading(null)
     }
   }
@@ -32,6 +33,7 @@ export default function LoginPage() {
     try {
       const guestToken = 'guest_' + Date.now()
       localStorage.setItem('auth-token', guestToken)
+      document.cookie = `auth-token=${guestToken}; path=/; max-age=86400`
       await router.push('/dashboard')
     } catch (err) {
       console.error('Guest login error:', err)
