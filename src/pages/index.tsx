@@ -97,14 +97,14 @@ export default function Home() {
             <span>⚡</span> Quick Actions
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <ActionButton href="/dashboard" label="Dashboard" emoji="📊" theme={theme} delay={0} />
+            <ActionButton href="/dashboard" label="Dashboard" emoji="[CHART]" theme={theme} delay={0} />
             <ActionButton href="/products" label="Products" emoji="📦" theme={theme} delay={0.05} />
-            <ActionButton href="/clients" label="Clients" emoji="👥" theme={theme} delay={0.1} />
-            <ActionButton href="/sales" label="Sales" emoji="💰" theme={theme} delay={0.15} />
-            <ActionButton href="/invoices" label="Invoices" emoji="📄" theme={theme} delay={0.2} />
-            <ActionButton href="/debts" label="Debts" emoji="💳" theme={theme} delay={0.25} />
+            <ActionButton href="/clients" label="Clients" emoji="[USERS]" theme={theme} delay={0.1} />
+            <ActionButton href="/sales" label="Sales" emoji="[DOLLAR]" theme={theme} delay={0.15} />
+            <ActionButton href="/invoices" label="Invoices" emoji="[DOCUMENT]" theme={theme} delay={0.2} />
+            <ActionButton href="/debts" label="Debts" emoji="[CREDITCARD]" theme={theme} delay={0.25} />
             <ActionButton href="/statistics" label="Analytics" emoji="📈" theme={theme} delay={0.3} />
-            <ActionButton href="/settings" label="Settings" emoji="⚙️" theme={theme} delay={0.35} />
+            <ActionButton href="/settings" label="Settings" emoji="[SETTINGS]" theme={theme} delay={0.35} />
           </div>
         </motion.div>
       </main>

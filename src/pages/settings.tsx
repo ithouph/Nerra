@@ -52,16 +52,16 @@ export default function SettingsPage() {
   ] as const
 
   const tabs = [
-    { id: 'display', label: '🎨 Display', icon: Sun },
-    { id: 'security', label: '🔒 Security', icon: Lock },
-    { id: 'notifications', label: '🔔 Notifications', icon: Bell },
+    { id: 'display', label: 'Display', icon: Sun },
+    { id: 'security', label: 'Security', icon: Lock },
+    { id: 'notifications', label: 'Notifications', icon: Bell },
   ]
 
   return (
     <DashboardContainer>
       <div className="max-w-5xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-          <h1 className="text-4xl font-black mb-2">⚙️ Settings</h1>
+          <h1 className="text-4xl font-black mb-2">Settings</h1>
           <p className={`text-lg font-light ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Manage your preferences</p>
         </motion.div>
 

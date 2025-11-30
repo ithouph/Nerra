@@ -42,7 +42,7 @@ export default function SalesPage() {
   return (
     <DashboardContainer>
       <div>
-        <h1 className="text-4xl font-bold mb-8">💰 Sales Tracking</h1>
+        <h1 className="text-4xl font-bold mb-8">Sales Tracking</h1>
 
         {/* Revenue Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

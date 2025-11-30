@@ -33,15 +33,15 @@ export default function InvoicesPage() {
       : invoices.filter(i => i.status !== 'paid')
 
   const tabs = [
-    { id: 'all', label: '📋 All', count: invoices.length },
-    { id: 'paid', label: '✅ Paid', count: paidCount },
-    { id: 'pending', label: '⏳ Pending', count: pendingCount },
+    { id: 'all', label: 'All', count: invoices.length },
+    { id: 'paid', label: 'Paid', count: paidCount },
+    { id: 'pending', label: 'Pending', count: pendingCount },
   ]
 
   return (
     <DashboardContainer>
       <div>
-        <h1 className="text-4xl font-bold mb-2">📄 Invoices</h1>
+        <h1 className="text-4xl font-bold mb-2">Invoices</h1>
         <p className={`mb-8 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Manage your invoices and payment status</p>
 
         {/* Status Cards */}
@@ -105,7 +105,7 @@ export default function InvoicesPage() {
                             ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
                             : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
                         }`}>
-                          {invoice.status === 'paid' ? '✅ Paid' : '⏳ Pending'}
+                          {invoice.status === 'paid' ? 'Paid' : 'Pending'}
                         </span>
                       </td>
                       <td className="py-3 px-4 text-sm">{new Date(invoice.date).toLocaleDateString()}</td>

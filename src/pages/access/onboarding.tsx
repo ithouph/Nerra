@@ -148,7 +148,7 @@ export default function OnboardingPage() {
                 }`}
               >
                 <div className="flex items-start gap-4">
-                  <div className="text-3xl">📋</div>
+                  <div className="text-3xl">[NOTEBOOK]</div>
                   <div>
                     <h3 className="font-bold text-lg mb-2">With Invoice System</h3>
                     <ul className={`text-sm space-y-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>

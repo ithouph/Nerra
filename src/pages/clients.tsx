@@ -57,8 +57,8 @@ export default function ClientsPage() {
   }
 
   const tabs = [
-    { id: 'all', label: '👥 All', count: clients.length },
-    { id: 'vip', label: '⭐ VIP', count: clients.filter(c => c.isPrimary).length },
+    { id: 'all', label: 'All', count: clients.length },
+    { id: 'vip', label: 'VIP', count: clients.filter(c => c.isPrimary).length },
   ]
 
   const filteredClients = activeTab === 'all' ? clients : clients.filter(c => c.isPrimary)
@@ -66,7 +66,7 @@ export default function ClientsPage() {
   return (
     <DashboardContainer>
       <div>
-        <h1 className="text-4xl font-bold mb-2">👥 Clients</h1>
+        <h1 className="text-4xl font-bold mb-2">Clients</h1>
         <p className={`mb-8 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Manage your customer relationships</p>
 
         {/* Stats */}
@@ -174,7 +174,7 @@ export default function ClientsPage() {
                             ? 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200'
                             : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200'
                         }`}>
-                          {client.isPrimary ? '⭐ VIP' : '👤 Regular'}
+                          {client.isPrimary ? 'VIP' : 'Regular'}
                         </span>
                       </td>
                       <td className="py-3 px-4 text-sm">{new Date(client.date).toLocaleDateString()}</td>

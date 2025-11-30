@@ -54,8 +54,8 @@ export default function LoginPage() {
               <div className="space-y-4">
                 {[
                   { emoji: '⚡', title: 'Lightning Fast', desc: 'Offline-first with cloud sync' },
-                  { emoji: '🔒', title: 'Secure & Private', desc: 'Enterprise-grade encryption' },
-                  { emoji: '📊', title: 'Smart Analytics', desc: 'Real-time insights' },
+                  { emoji: '[LOCK]', title: 'Secure & Private', desc: 'Enterprise-grade encryption' },
+                  { emoji: '[CHART]', title: 'Smart Analytics', desc: 'Real-time insights' },
                 ].map((feature, i) => (
                   <motion.div key={i} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.1 }} className={`flex gap-4 p-4 rounded-xl ${theme === 'dark' ? 'bg-gray-800/50' : 'bg-gray-50/50'} backdrop-blur-sm border ${theme === 'dark' ? 'border-gray-700' : 'border-gray-200'}`}>
                     <span className="text-2xl">{feature.emoji}</span>

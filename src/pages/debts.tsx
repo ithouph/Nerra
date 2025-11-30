@@ -36,15 +36,15 @@ export default function DebtsPage() {
       : debts.filter(d => d.paid < d.amount)
 
   const tabs = [
-    { id: 'all', label: '📋 All', count: debts.length },
-    { id: 'paid', label: '✅ Settled', count: paidDebts },
-    { id: 'pending', label: '⏳ Outstanding', count: pendingDebts },
+    { id: 'all', label: 'All', count: debts.length },
+    { id: 'paid', label: 'Settled', count: paidDebts },
+    { id: 'pending', label: 'Outstanding', count: pendingDebts },
   ]
 
   return (
     <DashboardContainer>
       <div>
-        <h1 className="text-4xl font-bold mb-2">💳 Debt Management</h1>
+        <h1 className="text-4xl font-bold mb-2">Debt Management</h1>
         <p className={`mb-8 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Track and manage outstanding debts</p>
 
         {/* Debt Stats */}
@@ -107,7 +107,7 @@ export default function DebtsPage() {
                             ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
                             : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
                         }`}>
-                          {debt.paid >= debt.amount ? '✅ Settled' : '⏳ Pending'}
+                          {debt.paid >= debt.amount ? 'Settled' : 'Pending'}
                         </span>
                       </td>
                     </tr>
