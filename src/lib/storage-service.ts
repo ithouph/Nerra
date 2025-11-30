@@ -1,6 +1,8 @@
-import { Product, Client, Sale, Debt, Invoice } from '@/types/models'
+import { Product, Client, Sale, Debt, Invoice, User, Project } from '@/types/models'
 
 const STORAGE_KEYS = {
+  USERS: 'nerra_users',
+  PROJECTS: 'nerra_projects',
   PRODUCTS: 'nerra_products',
   CUSTOMERS: 'nerra_customers',
   TRANSACTIONS: 'nerra_transactions',
@@ -10,6 +12,32 @@ const STORAGE_KEYS = {
 }
 
 export const storage = {
+  // Users
+  getUsers: (): User[] => {
+    if (typeof window === 'undefined') return []
+    const data = localStorage.getItem(STORAGE_KEYS.USERS)
+    return data ? JSON.parse(data) : []
+  },
+
+  saveUsers: (users: User[]) => {
+    if (typeof window === 'undefined') return
+    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users))
+    addToSyncQueue('users', users)
+  },
+
+  // Projects
+  getProjects: (): Project[] => {
+    if (typeof window === 'undefined') return []
+    const data = localStorage.getItem(STORAGE_KEYS.PROJECTS)
+    return data ? JSON.parse(data) : []
+  },
+
+  saveProjects: (projects: Project[]) => {
+    if (typeof window === 'undefined') return
+    localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projects))
+    addToSyncQueue('projects', projects)
+  },
+
   // Products
   getProducts: (): Product[] => {
     if (typeof window === 'undefined') return []

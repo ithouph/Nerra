@@ -30,6 +30,12 @@ export async function syncWithSupabase() {
     
     for (const item of queue) {
       switch (item.type) {
+        case 'users':
+          await supabase?.from('users').upsert(item.data)
+          break
+        case 'projects':
+          await supabase?.from('projects').upsert(item.data)
+          break
         case 'products':
           await supabase?.from('products').upsert(item.data)
           break
