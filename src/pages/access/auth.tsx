@@ -11,36 +11,46 @@ export default function AuthPage() {
   const router = useRouter()
   const { theme } = useAppStore()
   const [loading, setLoading] = useState<'google' | 'guest' | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   const handleGoogleSignIn = async () => {
     setLoading('google')
+    setError(null)
     try {
       const result = await signInWithGoogle()
       if (result?.error) {
-        alert('Sign in failed: ' + result.error.message)
+        setError('Sign in failed: ' + result.error.message)
         setLoading(null)
       }
     } catch (err) {
       console.error('Auth error:', err)
+      setError('An error occurred. Please try again.')
       setLoading(null)
     }
   }
 
   const handleGuestLogin = async () => {
     setLoading('guest')
+    setError(null)
     try {
       const guestToken = 'guest_' + Date.now()
+      
+      // Set in localStorage
       localStorage.setItem('auth-token', guestToken)
       
-      // Set cookie for middleware
-      document.cookie = `auth-token=${guestToken}; path=/; max-age=86400; SameSite=Lax`
+      // Set cookie with proper formatting
+      const expiryDate = new Date()
+      expiryDate.setTime(expiryDate.getTime() + (24 * 60 * 60 * 1000))
+      document.cookie = `auth-token=${guestToken}; expires=${expiryDate.toUTCString()}; path=/; SameSite=Lax`
       
-      // Wait a moment for cookie to set
-      setTimeout(() => {
-        router.push('/dashboard')
-      }, 100)
+      // Small delay to ensure cookie is set before redirect
+      await new Promise(resolve => setTimeout(resolve, 50))
+      
+      // Redirect to dashboard
+      await router.push('/dashboard')
     } catch (err) {
       console.error('Guest login error:', err)
+      setError('Failed to sign in as guest. Please try again.')
       setLoading(null)
     }
   }
@@ -101,6 +111,17 @@ export default function AuthPage() {
           >
             Sign in to your store
           </motion.p>
+
+          {/* Error Message */}
+          {error && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-6 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300 text-sm"
+            >
+              {error}
+            </motion.div>
+          )}
 
           {/* Buttons */}
           <motion.div
