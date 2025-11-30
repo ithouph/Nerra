@@ -4,12 +4,14 @@
 -- Create tables in Supabase
 -- After running this, enable RLS (Row Level Security) for production
 
--- Users Table (extends Supabase auth)
+-- Users/Profiles Table (extends Supabase auth)
 CREATE TABLE IF NOT EXISTS public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   email TEXT UNIQUE NOT NULL,
   full_name TEXT,
   avatar_url TEXT,
+  store_type TEXT, -- 'retail', 'food', 'pharmacy', 'electronics', 'clothing'
+  invoice_enabled BOOLEAN DEFAULT false,
   created_at TIMESTAMP DEFAULT NOW(),
   updated_at TIMESTAMP DEFAULT NOW()
 );
@@ -28,13 +30,14 @@ CREATE TABLE IF NOT EXISTS public.products (
   updated_at TIMESTAMP DEFAULT NOW()
 );
 
--- Clients Table
+-- Clients Table (with separate first/last name fields)
 CREATE TABLE IF NOT EXISTS public.clients (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
-  name TEXT NOT NULL,
+  first_name TEXT NOT NULL,
+  last_name TEXT NOT NULL,
   email TEXT,
-  phone TEXT,
+  phone TEXT NOT NULL,
   address TEXT,
   city TEXT,
   country TEXT,
@@ -48,6 +51,7 @@ CREATE TABLE IF NOT EXISTS public.sales (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   client_id UUID REFERENCES public.clients(id) ON DELETE SET NULL,
+  invoice_id UUID,
   total_amount DECIMAL(10, 2) NOT NULL,
   status TEXT DEFAULT 'completed', -- completed, pending, cancelled
   notes TEXT,
@@ -133,10 +137,12 @@ CREATE TABLE IF NOT EXISTS public.categories (
 CREATE INDEX idx_products_user_id ON public.products(user_id);
 CREATE INDEX idx_products_category ON public.products(category);
 CREATE INDEX idx_clients_user_id ON public.clients(user_id);
+CREATE INDEX idx_clients_phone ON public.clients(phone);
 CREATE INDEX idx_sales_user_id ON public.sales(user_id);
 CREATE INDEX idx_sales_client_id ON public.sales(client_id);
 CREATE INDEX idx_invoices_user_id ON public.invoices(user_id);
 CREATE INDEX idx_invoices_status ON public.invoices(status);
+CREATE INDEX idx_invoices_client_id ON public.invoices(client_id);
 CREATE INDEX idx_debts_user_id ON public.debts(user_id);
 CREATE INDEX idx_debts_status ON public.debts(status);
 CREATE INDEX idx_stock_movements_product_id ON public.stock_movements(product_id);

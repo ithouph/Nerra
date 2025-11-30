@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { UserPreferences, StoreType } from '@/types'
 
 export interface User {
   id: string
@@ -15,6 +16,12 @@ interface AppStore {
   setIsOnline: (online: boolean) => void
   user: User | null
   setUser: (user: User | null) => void
+  preferences: UserPreferences
+  setPreferences: (prefs: Partial<UserPreferences>) => void
+  storeType: StoreType | null
+  setStoreType: (type: StoreType) => void
+  invoiceEnabled: boolean
+  setInvoiceEnabled: (enabled: boolean) => void
 }
 
 export const useAppStore = create<AppStore>((set) => ({
@@ -25,4 +32,17 @@ export const useAppStore = create<AppStore>((set) => ({
   setIsOnline: (online) => set({ isOnline: online }),
   user: null,
   setUser: (user) => set({ user }),
+  preferences: {
+    storeType: null,
+    invoiceEnabled: false,
+    storeSetup: false,
+  },
+  setPreferences: (prefs) =>
+    set((state) => ({
+      preferences: { ...state.preferences, ...prefs },
+    })),
+  storeType: null,
+  setStoreType: (type: StoreType) => set({ storeType: type }),
+  invoiceEnabled: false,
+  setInvoiceEnabled: (enabled: boolean) => set({ invoiceEnabled: enabled }),
 }))

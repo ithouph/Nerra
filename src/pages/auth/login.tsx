@@ -25,8 +25,16 @@ export default function LoginPage() {
     e.preventDefault()
     setLoading(true)
     if (email && password) {
+      const token = localStorage.getItem('auth-token')
+      // Check if user has completed onboarding
+      const prefs = localStorage.getItem('store-preferences')
+      
       localStorage.setItem('auth-token', 'demo-token-' + Date.now())
-      router.push('/dashboard')
+      
+      // If has preferences, go to dashboard; otherwise go to onboarding
+      setTimeout(() => {
+        router.push(prefs ? '/dashboard' : '/auth/onboarding')
+      }, 300)
     }
     setLoading(false)
   }

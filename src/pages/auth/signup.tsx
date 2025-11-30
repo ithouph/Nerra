@@ -6,7 +6,7 @@ import { Loader2 } from 'lucide-react'
 
 export default function SignupPage() {
   const router = useRouter()
-  const { theme } = useAppStore()
+  const { theme, setUser } = useAppStore()
   const [loading, setLoading] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -16,9 +16,19 @@ export default function SignupPage() {
     e.preventDefault()
     setLoading(true)
     if (email && password && name) {
+      // Create demo user
+      setUser({
+        id: Date.now().toString(),
+        email,
+        name,
+      })
       localStorage.setItem('auth-token', 'demo-token-' + Date.now())
       localStorage.setItem('user-name', name)
-      router.push('/dashboard')
+      
+      // Redirect to onboarding
+      setTimeout(() => {
+        router.push('/auth/onboarding')
+      }, 300)
     }
     setLoading(false)
   }

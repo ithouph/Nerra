@@ -11,7 +11,8 @@ export default function ClientsPage() {
   const { theme } = useAppStore()
   const [clients, setClients] = useState<Client[]>([])
   const [loading, setLoading] = useState(false)
-  const [name, setName] = useState('')
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [address, setAddress] = useState('')
@@ -29,10 +30,11 @@ export default function ClientsPage() {
     e.preventDefault()
     setLoading(true)
     
-    if (name && phone && email && address) {
+    if (firstName && lastName && phone) {
       const newClient: Client = {
         id: Date.now().toString(),
-        name,
+        firstName,
+        lastName,
         phone,
         email,
         address,
@@ -42,7 +44,8 @@ export default function ClientsPage() {
       const updated = [...clients, newClient]
       setClients(updated)
       storage.saveClients(updated)
-      setName('')
+      setFirstName('')
+      setLastName('')
       setPhone('')
       setEmail('')
       setAddress('')
@@ -60,22 +63,22 @@ export default function ClientsPage() {
           <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
             <Plus size={24} /> Add New Client
           </h2>
-          <form onSubmit={handleAddClient} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <form onSubmit={handleAddClient} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             <input
               type="text"
-              placeholder="Full Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              placeholder="First Name"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
               className={`px-4 py-2 rounded-lg border-2 focus:outline-none ${
                 theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-gray-50 border-gray-300'
               }`}
               required
             />
             <input
-              type="email"
-              placeholder="Email Address"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              type="text"
+              placeholder="Last Name"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
               className={`px-4 py-2 rounded-lg border-2 focus:outline-none ${
                 theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-gray-50 border-gray-300'
               }`}
@@ -92,19 +95,27 @@ export default function ClientsPage() {
               required
             />
             <input
+              type="email"
+              placeholder="Email (Optional)"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={`px-4 py-2 rounded-lg border-2 focus:outline-none ${
+                theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-gray-50 border-gray-300'
+              }`}
+            />
+            <input
               type="text"
-              placeholder="Address"
+              placeholder="Address (Optional)"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               className={`px-4 py-2 rounded-lg border-2 focus:outline-none ${
                 theme === 'dark' ? 'bg-gray-700 border-gray-600 text-white' : 'bg-gray-50 border-gray-300'
               }`}
-              required
             />
             <button
               type="submit"
               disabled={loading}
-              className="col-span-full md:col-span-1 lg:col-span-4 py-2 px-4 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-50"
+              className="col-span-full md:col-span-2 lg:col-span-5 py-2 px-4 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {loading ? (
                 <>
@@ -128,9 +139,10 @@ export default function ClientsPage() {
             <table className="w-full">
               <thead>
                 <tr className={`border-b ${theme === 'dark' ? 'border-gray-700' : 'border-gray-300'}`}>
-                  <th className="text-left py-3 px-4 font-semibold">Name</th>
-                  <th className="text-left py-3 px-4 font-semibold">Email</th>
+                  <th className="text-left py-3 px-4 font-semibold">First Name</th>
+                  <th className="text-left py-3 px-4 font-semibold">Last Name</th>
                   <th className="text-left py-3 px-4 font-semibold">Phone</th>
+                  <th className="text-left py-3 px-4 font-semibold">Email</th>
                   <th className="text-left py-3 px-4 font-semibold">Address</th>
                   <th className="text-left py-3 px-4 font-semibold">Date Added</th>
                 </tr>
@@ -138,9 +150,10 @@ export default function ClientsPage() {
               <tbody>
                 {clients.map((client) => (
                   <tr key={client.id} className={`border-t ${theme === 'dark' ? 'border-gray-700 hover:bg-gray-700' : 'border-gray-300 hover:bg-gray-50'}`}>
-                    <td className="py-3 px-4 font-medium">{client.name}</td>
-                    <td className="py-3 px-4">{client.email}</td>
+                    <td className="py-3 px-4 font-medium">{client.firstName}</td>
+                    <td className="py-3 px-4 font-medium">{client.lastName}</td>
                     <td className="py-3 px-4">{client.phone}</td>
+                    <td className="py-3 px-4">{client.email}</td>
                     <td className="py-3 px-4 text-sm">{client.address}</td>
                     <td className="py-3 px-4 text-sm">{new Date(client.date).toLocaleDateString()}</td>
                   </tr>

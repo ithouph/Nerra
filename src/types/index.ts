@@ -1,3 +1,22 @@
+// Store Types
+export const STORE_TYPES = [
+  'retail',
+  'food',
+  'pharmacy',
+  'electronics',
+  'clothing',
+] as const
+
+export type StoreType = typeof STORE_TYPES[number]
+
+// User Preferences
+export interface UserPreferences {
+  storeType: StoreType | null
+  invoiceEnabled: boolean | null
+  storeSetup: boolean
+}
+
+// Product
 export interface Product {
   id: string
   name: string
@@ -7,21 +26,25 @@ export interface Product {
   date: string
 }
 
+// Client
 export interface Client {
   id: string
-  name: string
+  firstName: string
+  lastName: string
   phone: string
-  address: string
-  email: string
+  email?: string
+  address?: string
   isPrimary: boolean
   date: string
 }
 
+// Sale
 export interface Sale {
   id: string
-  clientId: string
+  clientId?: string
   items: SaleItem[]
   total: number
+  invoiceId?: string
   date: string
 }
 
@@ -31,6 +54,7 @@ export interface SaleItem {
   price: number
 }
 
+// Debt
 export interface Debt {
   id: string
   clientId: string
@@ -39,6 +63,7 @@ export interface Debt {
   date: string
 }
 
+// Invoice
 export interface Invoice {
   id: string
   clientId: string
