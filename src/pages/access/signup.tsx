@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Chrome, Loader2 } from 'lucide-react'
 import { useAppStore } from '@/hooks/useAppStore'
-import { signInWithGoogle } from '@/services/auth-service'
+import { signInWithGoogle } from '@/lib/auth-service'
 
 export default function SignupPage() {
   const { theme } = useAppStore()

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { useAppStore } from '@/hooks/useAppStore'
-import { storage } from '@/services/storage-service'
+import { storage } from '@/lib/storage-service'
 import { DashboardContainer } from '@/ui/DashboardContainer'
 import { Card, StatCard, Button } from '@/ui'
 import { BarChart3, Users, ShoppingCart, AlertCircle, ArrowRight } from 'lucide-react'
@@ -21,7 +21,7 @@ export default function DashboardPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/auth/login')
+      router.push('/access/login')
       return
     }
 

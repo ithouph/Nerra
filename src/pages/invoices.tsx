@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { useAppStore } from '@/hooks/useAppStore'
-import { storage } from '@/services/storage-service'
+import { storage } from '@/lib/storage-service'
 import { Invoice } from '@/types/models'
 import { DashboardContainer } from '@/ui/DashboardContainer'
 import { HorizontalTabs } from '@/ui/HorizontalTabs'
@@ -17,7 +17,7 @@ export default function InvoicesPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/auth/login')
+      router.push('/access/login')
       return
     }
     setInvoices(storage.getInvoices())

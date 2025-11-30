@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { useAppStore } from '@/hooks/useAppStore'
-import { storage } from '@/services/storage-service'
+import { storage } from '@/lib/storage-service'
 import { Product } from '@/types/models'
 import Link from 'next/link'
 import { Plus, LogOut } from 'lucide-react'
@@ -19,7 +19,7 @@ export default function Products() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/auth/login')
+      router.push('/access/login')
       return
     }
     setProducts(storage.getProducts())
@@ -48,7 +48,7 @@ export default function Products() {
 
   const handleLogout = () => {
     localStorage.removeItem('auth-token')
-    router.push('/auth/login')
+    router.push('/access/login')
   }
 
   return (

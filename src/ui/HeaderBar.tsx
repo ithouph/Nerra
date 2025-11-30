@@ -3,7 +3,7 @@
 import { useAppStore } from '@/hooks/useAppStore'
 import { ThemeSwitch } from './ThemeSwitch'
 import { useEffect, useState } from 'react'
-import { isSupabaseAvailable } from '@/services/db-service'
+import { isSupabaseAvailable } from '@/lib/db-service'
 
 export function HeaderBar() {
   const { theme } = useAppStore()

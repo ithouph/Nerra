@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { useAppStore } from '@/hooks/useAppStore'
-import { storage } from '@/services/storage-service'
+import { storage } from '@/lib/storage-service'
 import { Sale } from '@/types/models'
 import { DashboardContainer } from '@/ui/DashboardContainer'
 import { QuantityAdjuster } from '@/ui/QuantityAdjuster'
@@ -24,7 +24,7 @@ export default function SalesPage() {
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
     if (!token) {
-      router.push('/auth/login')
+      router.push('/access/login')
       return
     }
     const allSales = storage.getSales()

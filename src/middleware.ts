@@ -5,7 +5,7 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // Public pages
-  const publicPages = ['/', '/auth/login', '/auth/callback', '/auth/signup']
+  const publicPages = ['/', '/access/login', '/access/callback', '/access/signup']
   
   // Protected pages
   const protectedPages = ['/dashboard', '/products', '/clients', '/sales', '/invoices', '/debts', '/stock', '/statistics', '/settings']
@@ -15,11 +15,11 @@ export function middleware(request: NextRequest) {
 
   // If trying to access protected page without token, redirect to login
   if (isProtected && !token) {
-    return NextResponse.redirect(new URL('/auth/login', request.url))
+    return NextResponse.redirect(new URL('/access/login', request.url))
   }
 
   // If logged in and trying to access login page, redirect to dashboard
-  if ((pathname === '/auth/login' || pathname === '/auth/signup') && token) {
+  if ((pathname === '/access/login' || pathname === '/access/signup') && token) {
     return NextResponse.redirect(new URL('/dashboard', request.url))
   }
 
