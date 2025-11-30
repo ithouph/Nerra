@@ -60,5 +60,5 @@ if (typeof window !== 'undefined') {
     if (isSupabaseAvailable()) {
       syncWithSupabase()
     }
-  }, 30000) // Sync every 30 seconds
+  }, 30000)
 }

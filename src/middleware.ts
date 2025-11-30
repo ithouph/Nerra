@@ -1,0 +1,31 @@
+import { NextRequest, NextResponse } from 'next/server'
+
+export function middleware(request: NextRequest) {
+  const token = request.cookies.get('auth-token')?.value
+  const { pathname } = request.nextUrl
+
+  // Public pages
+  const publicPages = ['/', '/auth/login', '/auth/callback', '/auth/signup']
+  
+  // Protected pages
+  const protectedPages = ['/dashboard', '/products', '/clients', '/sales', '/invoices', '/debts', '/stock', '/statistics', '/settings']
+
+  const isPublic = publicPages.includes(pathname)
+  const isProtected = protectedPages.some(page => pathname.startsWith(page))
+
+  // If trying to access protected page without token, redirect to login
+  if (isProtected && !token) {
+    return NextResponse.redirect(new URL('/auth/login', request.url))
+  }
+
+  // If logged in and trying to access login page, redirect to dashboard
+  if ((pathname === '/auth/login' || pathname === '/auth/signup') && token) {
+    return NextResponse.redirect(new URL('/dashboard', request.url))
+  }
+
+  return NextResponse.next()
+}
+
+export const config = {
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+}

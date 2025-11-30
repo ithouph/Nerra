@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useRouter } from 'next/router'
 import { BarChart3, Users, ShoppingCart, AlertCircle } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { useAppStore } from '@/store/app'
@@ -6,7 +7,8 @@ import { storage } from '@/lib/storage'
 import { isSupabaseAvailable } from '@/lib/supabase'
 import Link from 'next/link'
 
-export default function Dashboard() {
+export default function Home() {
+  const router = useRouter()
   const { theme } = useAppStore()
   const [online, setOnline] = useState(true)
   const [stats, setStats] = useState({
@@ -17,6 +19,12 @@ export default function Dashboard() {
   })
 
   useEffect(() => {
+    const token = localStorage.getItem('auth-token')
+    if (!token) {
+      router.push('/auth/login')
+      return
+    }
+
     const products = storage.getProducts()
     const clients = storage.getClients()
     const sales = storage.getSales()
@@ -38,7 +46,7 @@ export default function Dashboard() {
       window.removeEventListener('online', checkOnline)
       window.removeEventListener('offline', checkOnline)
     }
-  }, [])
+  }, [router])
 
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'bg-gray-900 text-white' : 'bg-gray-50 text-gray-900'}`}>
@@ -139,16 +147,22 @@ function StatsCard({ icon: Icon, title, value, color, theme }: StatsCardProps) {
   )
 }
 
-function ActionButton({ href, label, theme }: { href: string; label: string; theme: string }) {
+interface ActionButtonProps {
+  href: string
+  label: string
+  theme: string
+}
+
+function ActionButton({ href, label, theme }: ActionButtonProps) {
   return (
     <Link href={href}>
-      <a className={`p-3 rounded-lg text-center font-medium transition ${
+      <div className={`p-3 rounded-lg text-center font-medium transition cursor-pointer ${
         theme === 'dark'
           ? 'bg-gray-700 hover:bg-gray-600 text-white'
           : 'bg-gray-100 hover:bg-gray-200 text-gray-900'
       }`}>
         {label}
-      </a>
+      </div>
     </Link>
   )
 }
