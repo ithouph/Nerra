@@ -36,7 +36,7 @@ const getSystemTheme = (): 'light' | 'dark' => {
 }
 
 export const useAppStore = create<AppStore>((set, get) => ({
-  theme: typeof window !== 'undefined' ? getSystemTheme() : 'light',
+  theme: 'light',
   themeMode: 'auto',
   setTheme: (theme) => set({ theme }),
   setThemeMode: (mode) => {
