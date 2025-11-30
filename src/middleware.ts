@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 
 export function middleware(request: NextRequest) {
-  const token = request.cookies.get('auth-token')?.value || localStorage?.getItem?.('auth-token')
+  const token = request.cookies.get('auth-token')?.value
   const { pathname } = request.nextUrl
 
   // Public pages

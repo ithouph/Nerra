@@ -19,8 +19,6 @@ export default function AuthPage() {
       if (result?.error) {
         alert('Sign in failed: ' + result.error.message)
         setLoading(null)
-      } else {
-        // OAuth will redirect
       }
     } catch (err) {
       console.error('Auth error:', err)
@@ -33,8 +31,14 @@ export default function AuthPage() {
     try {
       const guestToken = 'guest_' + Date.now()
       localStorage.setItem('auth-token', guestToken)
-      document.cookie = `auth-token=${guestToken}; path=/; max-age=86400`
-      await router.push('/dashboard')
+      
+      // Set cookie for middleware
+      document.cookie = `auth-token=${guestToken}; path=/; max-age=86400; SameSite=Lax`
+      
+      // Wait a moment for cookie to set
+      setTimeout(() => {
+        router.push('/dashboard')
+      }, 100)
     } catch (err) {
       console.error('Guest login error:', err)
       setLoading(null)
