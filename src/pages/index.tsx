@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
-import { Sparkles, ArrowRight } from 'lucide-react'
+import { Sparkles, ArrowRight, Loader2 } from 'lucide-react'
 import { ThemeSwitch } from '@/ui/ThemeSwitch'
 import { useAppStore } from '@/hooks/useAppStore'
 import Link from 'next/link'
@@ -9,6 +9,7 @@ import { motion } from 'framer-motion'
 export default function Home() {
   const router = useRouter()
   const { theme } = useAppStore()
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     const token = localStorage.getItem('auth-token')
@@ -16,6 +17,13 @@ export default function Home() {
       router.push('/dashboard')
     }
   }, [router])
+
+  const handleGuestLogin = () => {
+    setLoading(true)
+    const guestToken = 'guest_' + Date.now()
+    localStorage.setItem('auth-token', guestToken)
+    router.push('/dashboard')
+  }
 
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'bg-gray-900' : 'bg-white'}`}>
@@ -73,17 +81,40 @@ export default function Home() {
               Modern store management made simple and elegant
             </motion.p>
 
-            {/* Continue Button */}
+            {/* Buttons */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 0.4 }}
+              className="space-y-3"
             >
               <Link href="/access/login">
                 <button className="w-full px-8 py-3 rounded-lg font-medium bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center gap-2 transition">
                   Continue <ArrowRight size={18} />
                 </button>
               </Link>
+              
+              <button
+                onClick={handleGuestLogin}
+                disabled={loading}
+                className={`w-full px-8 py-3 rounded-lg font-medium transition flex items-center justify-center gap-2 ${
+                  theme === 'dark'
+                    ? 'bg-gray-800 hover:bg-gray-700 text-white'
+                    : 'bg-gray-100 hover:bg-gray-200 text-gray-900'
+                } disabled:opacity-50`}
+              >
+                {loading ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    <span>Loading...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Continue as Guest</span>
+                    <ArrowRight size={18} />
+                  </>
+                )}
+              </button>
             </motion.div>
           </motion.div>
         </div>
