@@ -61,7 +61,7 @@ export default function SignupPage() {
             {/* Sign In Link */}
             <p className={`text-center text-sm mt-6 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
               Already have an account?{' '}
-              <a href="/auth/login" className="text-blue-600 hover:text-blue-700 font-semibold transition">
+              <a href="/access/login" className="text-blue-600 hover:text-blue-700 font-semibold transition">
                 Sign in here
               </a>
             </p>
