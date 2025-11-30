@@ -3,8 +3,10 @@ import { useRouter } from 'next/router'
 import { useAppStore } from '@/hooks/useAppStore'
 import { storage } from '@/services/storage-service'
 import { DashboardContainer } from '@/ui/DashboardContainer'
-import { BarChart3, Users, ShoppingCart, AlertCircle } from 'lucide-react'
+import { Card, StatCard, Button } from '@/ui'
+import { BarChart3, Users, ShoppingCart, AlertCircle, ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
+import Link from 'next/link'
 
 export default function DashboardPage() {
   const router = useRouter()
@@ -55,27 +57,8 @@ export default function DashboardPage() {
             { icon: BarChart3, title: 'Sales', value: stats.sales, color: 'green' },
             { icon: AlertCircle, title: 'Debts', value: stats.debts, color: 'red' },
           ].map((card, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6 hover:shadow-lg transition`}
-            >
-              <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${
-                {
-                  blue: 'bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-300',
-                  purple: 'bg-purple-100 text-purple-600 dark:bg-purple-900 dark:text-purple-300',
-                  green: 'bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-300',
-                  red: 'bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-300',
-                }[card.color]
-              }`}>
-                <card.icon size={24} />
-              </div>
-              <p className={`text-sm font-medium mb-1 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-                {card.title}
-              </p>
-              <p className="text-3xl font-bold">{card.value}</p>
+            <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}>
+              <StatCard icon={card.icon} title={card.title} value={card.value} color={card.color as any} />
             </motion.div>
           ))}
         </div>

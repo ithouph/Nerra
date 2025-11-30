@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-import { storage, getSyncQueue, clearSyncQueue } from './storage'
+import { storage, getSyncQueue, clearSyncQueue } from './storage-service'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || ''
 const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || ''
