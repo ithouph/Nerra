@@ -1,4 +1,4 @@
-import { supabase } from './supabase'
+import { supabase } from './db-service'
 
 export interface User {
   id: string
