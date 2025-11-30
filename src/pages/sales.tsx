@@ -42,41 +42,41 @@ export default function SalesPage() {
   return (
     <DashboardContainer>
       <div>
-        <h1 className="text-4xl font-bold mb-8">Sales Tracking</h1>
+        <h1 className="text-4xl font-light mb-8">Sales Tracking</h1>
 
         {/* Revenue Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6 hover:shadow-lg transition`}
+            className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-sm p-6 hover:shadow-lg transition`}
           >
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
               Total Sales
             </p>
-            <p className="text-3xl font-bold text-blue-600">{sales.length}</p>
+            <p className="text-3xl font-light text-blue-600">{sales.length}</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6 hover:shadow-lg transition`}
+            className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-sm p-6 hover:shadow-lg transition`}
           >
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
               Total Revenue
             </p>
-            <p className="text-3xl font-bold text-green-600">${totalRevenue.toFixed(2)}</p>
+            <p className="text-3xl font-light text-green-600">${totalRevenue.toFixed(2)}</p>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6 hover:shadow-lg transition`}
+            className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-sm p-6 hover:shadow-lg transition`}
           >
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
               Average Sale
             </p>
-            <p className="text-3xl font-bold text-blue-600">
+            <p className="text-3xl font-light text-blue-600">
               ${sales.length > 0 ? (totalRevenue / sales.length).toFixed(2) : '0.00'}
             </p>
           </motion.div>
@@ -87,9 +87,9 @@ export default function SalesPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-8 mb-8`}
+          className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-sm p-8 mb-8`}
         >
-          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
+          <h2 className="text-2xl font-light mb-6 flex items-center gap-2">
             <Plus size={24} className="text-blue-600" />
             Quick Add Items (Quantity Selector)
           </h2>
@@ -157,9 +157,9 @@ export default function SalesPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6`}
+          className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-sm p-6`}
         >
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+          <h2 className="text-2xl font-light mb-4 flex items-center gap-2">
             <BarChart3 size={24} /> Recent Sales History
           </h2>
           <div className="overflow-x-auto">

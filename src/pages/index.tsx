@@ -124,12 +124,12 @@ interface StatsCardProps {
 function StatsCard({ icon: Icon, title, value, color, theme, delay }: StatsCardProps) {
   const colorMap: Record<string, { bg: string; border: string; icon: string }> = {
     blue: {
-      bg: theme === 'dark' ? 'from-blue-900/20 to-blue-800/20' : 'from-blue-50 to-blue-100/50',
+      bg: theme === 'dark' ? 'from-blue-900/20 to-blue-800/20' : 'border-gray-200',
       border: theme === 'dark' ? 'border-blue-700/30' : 'border-blue-200/50',
       icon: 'text-blue-600',
     },
     purple: {
-      bg: theme === 'dark' ? 'from-purple-900/20 to-purple-800/20' : 'from-blue-50 to-blue-100/50',
+      bg: theme === 'dark' ? 'from-purple-900/20 to-purple-800/20' : 'border-gray-200',
       border: theme === 'dark' ? 'border-blue-700/30' : 'border-purple-200/50',
       icon: 'text-blue-600',
     },

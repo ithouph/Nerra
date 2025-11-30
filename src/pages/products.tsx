@@ -56,7 +56,7 @@ export default function Products() {
       <header className={`${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow`}>
         <div className="max-w-7xl mx-auto px-4 py-6 flex justify-between items-center">
           <Link href="/dashboard">
-            <h1 className="text-3xl font-bold text-blue-600 cursor-pointer">Nerra</h1>
+            <h1 className="text-3xl font-light text-blue-600 cursor-pointer">Nerra</h1>
           </Link>
           <div className="flex items-center gap-4">
             <ThemeSwitch />
@@ -72,8 +72,8 @@ export default function Products() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 py-8">
-        <div className={`rounded-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6 mb-8`}>
-          <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+        <div className={`rounded-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-sm p-6 mb-8`}>
+          <h2 className="text-2xl font-light mb-4 flex items-center gap-2">
             <Plus size={24} /> Add Product
           </h2>
           <form onSubmit={handleAddProduct} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -126,8 +126,8 @@ export default function Products() {
           </form>
         </div>
 
-        <div className={`rounded-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6`}>
-          <h2 className="text-2xl font-bold mb-4">Products ({products.length})</h2>
+        <div className={`rounded-lg ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-sm p-6`}>
+          <h2 className="text-2xl font-light mb-4">Products ({products.length})</h2>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>

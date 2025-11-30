@@ -42,7 +42,7 @@ export default function StatisticsPage() {
   return (
     <DashboardContainer>
       <div>
-        <h1 className="text-4xl font-bold mb-8">Business Analytics</h1>
+        <h1 className="text-4xl font-light mb-8">Business Analytics</h1>
 
         {/* Overview Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
@@ -51,19 +51,19 @@ export default function StatisticsPage() {
           <StatCard theme={theme} title="Total Sales" value={stats.totalSales} color="green" />
           <StatCard theme={theme} title="Total Invoices" value={stats.totalInvoices} color="orange" />
           <StatCard theme={theme} title="Pending Debts" value={stats.totalDebts} color="red" />
-          <div className={`rounded-xl ${theme === 'dark' ? 'bg-gradient-to-br from-blue-900 to-purple-900' : 'bg-gradient-to-br from-blue-50 to-blue-50'} shadow-md p-6`}>
+          <div className={`rounded-xl ${theme === 'dark' ? 'bg-gradient-to-br from-blue-900 to-purple-900' : 'bg-gradient-to-br from-blue-50 to-blue-50'} shadow-sm p-6`}>
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-blue-200' : 'text-blue-700'}`}>
               Total Revenue
             </p>
-            <p className={`text-4xl font-bold ${theme === 'dark' ? 'text-white' : 'text-blue-900'}`}>
+            <p className={`text-4xl font-light ${theme === 'dark' ? 'text-white' : 'text-blue-900'}`}>
               ${stats.totalRevenue.toFixed(2)}
             </p>
           </div>
         </div>
 
         {/* Additional Insights */}
-        <div className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6`}>
-          <h2 className="text-2xl font-bold mb-4">Quick Insights</h2>
+        <div className={`rounded-xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-sm p-6`}>
+          <h2 className="text-2xl font-light mb-4">Quick Insights</h2>
           <ul className={`space-y-3 ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
             <li>
               ✓ <strong>Avg Revenue per Sale:</strong> ${stats.totalSales > 0 ? (stats.totalRevenue / stats.totalSales).toFixed(2) : '0.00'}
@@ -104,11 +104,11 @@ function StatCard({ theme, title, value, color }: StatCardProps) {
   }
 
   return (
-    <div className={`rounded-xl ${colorClasses[color]} shadow-md p-6`}>
+    <div className={`rounded-xl ${colorClasses[color]} shadow-sm p-6`}>
       <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-gray-200' : 'text-gray-600'}`}>
         {title}
       </p>
-      <p className={`text-3xl font-bold ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+      <p className={`text-3xl font-light ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
         {value}
       </p>
     </div>

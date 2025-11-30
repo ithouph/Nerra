@@ -44,22 +44,22 @@ export default function DebtsPage() {
   return (
     <DashboardContainer>
       <div>
-        <h1 className="text-4xl font-bold mb-2">Debt Management</h1>
+        <h1 className="text-4xl font-light mb-2">Debt Management</h1>
         <p className={`mb-8 ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>Track and manage outstanding debts</p>
 
         {/* Debt Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gradient-to-br from-red-900 to-red-800' : 'bg-gradient-to-br from-red-50 to-red-100'} shadow-md p-6 border-2 border-red-300 dark:border-red-700`}>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gradient-to-br from-red-900 to-red-800' : 'bg-gradient-to-br from-red-50 to-red-100'} shadow-sm p-6 border-2 border-red-300 dark:border-red-700`}>
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-red-200' : 'text-red-700'}`}>Total Outstanding</p>
-            <p className={`text-3xl font-bold ${theme === 'dark' ? 'text-white' : 'text-red-900'}`}>${totalDebts.toFixed(2)}</p>
+            <p className={`text-3xl font-light ${theme === 'dark' ? 'text-white' : 'text-red-900'}`}>${totalDebts.toFixed(2)}</p>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gradient-to-br from-blue-900 to-blue-800' : 'bg-gradient-to-br from-blue-50 to-blue-100'} shadow-md p-6 border-2 border-blue-300 dark:border-blue-700`}>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gradient-to-br from-blue-900 to-blue-800' : 'bg-gradient-to-br from-blue-50 to-blue-100'} shadow-sm p-6 border-2 border-blue-300 dark:border-blue-700`}>
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-blue-200' : 'text-blue-700'}`}>Total Debtors</p>
-            <p className={`text-3xl font-bold ${theme === 'dark' ? 'text-white' : 'text-blue-900'}`}>{debts.length}</p>
+            <p className={`text-3xl font-light ${theme === 'dark' ? 'text-white' : 'text-blue-900'}`}>{debts.length}</p>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gradient-to-br from-blue-900 to-blue-800' : 'bg-gradient-to-br from-blue-50 to-blue-100'} shadow-md p-6 border-2 border-blue-300 dark:border-blue-700`}>
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gradient-to-br from-blue-900 to-blue-800' : 'bg-gradient-to-br from-blue-50 to-blue-100'} shadow-sm p-6 border-2 border-blue-300 dark:border-blue-700`}>
             <p className={`text-sm font-medium mb-2 ${theme === 'dark' ? 'text-blue-200' : 'text-blue-700'}`}>Average Debt</p>
-            <p className={`text-3xl font-bold ${theme === 'dark' ? 'text-white' : 'text-blue-900'}`}>${debts.length > 0 ? (totalDebts / debts.length).toFixed(2) : '0.00'}</p>
+            <p className={`text-3xl font-light ${theme === 'dark' ? 'text-white' : 'text-blue-900'}`}>${debts.length > 0 ? (totalDebts / debts.length).toFixed(2) : '0.00'}</p>
           </motion.div>
         </div>
 
@@ -67,9 +67,9 @@ export default function DebtsPage() {
         <HorizontalTabs tabs={tabs} activeTab={activeTab} onTabChange={setActiveTab} theme={theme} />
 
         {/* Debts List */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-md p-6`}>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'} shadow-sm p-6`}>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-bold flex items-center gap-2">
+            <h2 className="text-2xl font-light flex items-center gap-2">
               <AlertCircle size={24} /> Debts ({filteredDebts.length})
             </h2>
             <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition flex items-center gap-2">

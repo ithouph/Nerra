@@ -8,9 +8,9 @@ export function DashboardContainer({ children }: { children: React.ReactNode }) 
   const { theme } = useAppStore()
 
   return (
-    <div className={`${theme === 'dark' ? 'bg-gray-900' : 'bg-gray-50'} min-h-screen`}>
+    <div className={`${theme === 'dark' ? 'bg-gray-900' : 'bg-white'} min-h-screen`}>
       <NavBar />
-      <main className="lg:ml-64 lg:mt-0 mt-16 p-4 lg:p-6">
+      <main className="lg:ml-64 lg:mt-0 mt-16 p-6 lg:p-8">
         <PageLoadingBar>{children}</PageLoadingBar>
       </main>
     </div>
