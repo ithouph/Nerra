@@ -1,4 +1,4 @@
-import { Product, Client, Sale, Debt, Invoice } from '@/types'
+import { Product, Client, Sale, Debt, Invoice } from '@/types/models'
 
 const STORAGE_KEYS = {
   PRODUCTS: 'ms_shop_products',

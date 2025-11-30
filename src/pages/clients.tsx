@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { useAppStore } from '@/store/app'
-import { storage } from '@/lib/storage'
-import { Client } from '@/types'
-import { DashboardLayout } from '@/components/layouts/DashboardLayout'
+import { useAppStore } from '@/hooks/useAppStore'
+import { storage } from '@/services/storage-service'
+import { Client } from '@/types/models'
+import { DashboardContainer } from '@/ui/DashboardContainer'
 import { Plus, Loader2 } from 'lucide-react'
 
 export default function ClientsPage() {
@@ -54,7 +54,7 @@ export default function ClientsPage() {
   }
 
   return (
-    <DashboardLayout>
+    <DashboardContainer>
       <div>
         <h1 className="text-4xl font-bold mb-8">Clients Management</h1>
 
@@ -163,6 +163,6 @@ export default function ClientsPage() {
           </div>
         </div>
       </div>
-    </DashboardLayout>
+    </DashboardContainer>
   )
 }

@@ -1,6 +1,6 @@
 import '@/styles/globals.css'
 import type { AppProps } from 'next/app'
-import { useAppStore } from '@/store/app'
+import { useAppStore } from '@/hooks/useAppStore'
 import { useEffect } from 'react'
 
 function App({ Component, pageProps }: AppProps) {

@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { useAppStore } from '@/store/app'
-import { storage } from '@/lib/storage'
-import { DashboardLayout } from '@/components/layouts/DashboardLayout'
+import { useAppStore } from '@/hooks/useAppStore'
+import { storage } from '@/services/storage-service'
+import { DashboardContainer } from '@/ui/DashboardContainer'
 
 export default function StatisticsPage() {
   const router = useRouter()
@@ -40,7 +40,7 @@ export default function StatisticsPage() {
   }, [router])
 
   return (
-    <DashboardLayout>
+    <DashboardContainer>
       <div>
         <h1 className="text-4xl font-bold mb-8">Business Analytics</h1>
 
@@ -83,7 +83,7 @@ export default function StatisticsPage() {
           </ul>
         </div>
       </div>
-    </DashboardLayout>
+    </DashboardContainer>
   )
 }
 

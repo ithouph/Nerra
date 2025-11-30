@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { BarChart3, Users, ShoppingCart, AlertCircle } from 'lucide-react'
-import { ThemeToggle } from '@/components/ThemeToggle'
-import { useAppStore } from '@/store/app'
-import { storage } from '@/lib/storage'
-import { isSupabaseAvailable } from '@/lib/supabase'
+import { ThemeSwitch } from '@/ui/ThemeSwitch'
+import { useAppStore } from '@/hooks/useAppStore'
+import { storage } from '@/services/storage-service'
+import { isSupabaseAvailable } from '@/services/db-service'
 import Link from 'next/link'
 
 export default function Home() {
@@ -62,7 +62,7 @@ export default function Home() {
               <div className={`w-3 h-3 rounded-full ${online ? 'bg-green-500' : 'bg-red-500'}`}></div>
               <span className="text-sm">{online ? 'Online' : 'Offline'}</span>
             </div>
-            <ThemeToggle />
+            <ThemeSwitch />
           </div>
         </div>
       </header>

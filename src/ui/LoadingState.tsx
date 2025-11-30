@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 
-export function LoadingSpinner() {
+export function LoadingState() {
   return (
     <div className="flex items-center justify-center">
       <motion.div
@@ -14,7 +14,7 @@ export function LoadingSpinner() {
   )
 }
 
-export function LoadingScreen() {
+export function LoadingState() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
       <motion.div className="text-center">

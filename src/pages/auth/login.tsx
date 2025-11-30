@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { useRouter } from 'next/router'
 import { Chrome, Mail, Loader2 } from 'lucide-react'
-import { useAppStore } from '@/store/app'
-import { signInWithGoogle } from '@/lib/auth'
-import { AuthLayout } from '@/components/layouts/AuthLayout'
+import { useAppStore } from '@/hooks/useAppStore'
+import { signInWithGoogle } from '@/services/auth-service'
+import { AuthContainer } from '@/ui/AuthContainer'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -40,7 +40,7 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthLayout>
+    <AuthContainer>
       <div className={`w-full max-w-md rounded-2xl shadow-2xl p-8 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
         {/* Logo */}
         <div className="text-center mb-8">
@@ -143,6 +143,6 @@ export default function LoginPage() {
           </p>
         </div>
       </div>
-    </AuthLayout>
+    </AuthContainer>
   )
 }

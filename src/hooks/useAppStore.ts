@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { UserPreferences, StoreType } from '@/types'
+import { UserPreferences, StoreType } from '@/types/models'
 
 export interface User {
   id: string

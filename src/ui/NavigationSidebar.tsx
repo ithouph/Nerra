@@ -1,6 +1,6 @@
 'use client'
 
-import { useAppStore } from '@/store/app'
+import { useAppStore } from '@/hooks/useAppStore'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import {
@@ -26,7 +26,7 @@ const menuItems = [
   { href: '/settings', label: 'Settings', icon: Settings },
 ]
 
-export function Sidebar() {
+export function NavigationSidebar() {
   const { theme } = useAppStore()
   const router = useRouter()
 

@@ -1,10 +1,10 @@
 'use client'
 
 import { Moon, Sun } from 'lucide-react'
-import { useAppStore } from '@/store/app'
+import { useAppStore } from '@/hooks/useAppStore'
 import { useEffect } from 'react'
 
-export function ThemeToggle() {
+export function ThemeSwitch() {
   const { theme, toggleTheme } = useAppStore()
 
   useEffect(() => {

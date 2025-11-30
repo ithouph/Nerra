@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/router'
-import { useAppStore } from '@/store/app'
-import { AuthLayout } from '@/components/layouts/AuthLayout'
+import { useAppStore } from '@/hooks/useAppStore'
+import { AuthContainer } from '@/ui/AuthContainer'
 import { Loader2 } from 'lucide-react'
 
 export default function SignupPage() {
@@ -34,7 +34,7 @@ export default function SignupPage() {
   }
 
   return (
-    <AuthLayout>
+    <AuthContainer>
       <div className={`w-full max-w-md rounded-2xl shadow-2xl p-8 ${theme === 'dark' ? 'bg-gray-800' : 'bg-white'}`}>
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
@@ -123,6 +123,6 @@ export default function SignupPage() {
           </a>
         </p>
       </div>
-    </AuthLayout>
+    </AuthContainer>
   )
 }

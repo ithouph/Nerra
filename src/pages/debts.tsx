@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { useAppStore } from '@/store/app'
-import { storage } from '@/lib/storage'
-import { Debt } from '@/types'
-import { DashboardLayout } from '@/components/layouts/DashboardLayout'
+import { useAppStore } from '@/hooks/useAppStore'
+import { storage } from '@/services/storage-service'
+import { Debt } from '@/types/models'
+import { DashboardContainer } from '@/ui/DashboardContainer'
 import { AlertCircle } from 'lucide-react'
 
 export default function DebtsPage() {
@@ -24,7 +24,7 @@ export default function DebtsPage() {
   }, [router])
 
   return (
-    <DashboardLayout>
+    <DashboardContainer>
       <div>
         <h1 className="text-4xl font-bold mb-8">Debt Management</h1>
 
@@ -99,6 +99,6 @@ export default function DebtsPage() {
           </div>
         </div>
       </div>
-    </DashboardLayout>
+    </DashboardContainer>
   )
 }

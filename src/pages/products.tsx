@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { useAppStore } from '@/store/app'
-import { storage } from '@/lib/storage'
-import { Product } from '@/types'
+import { useAppStore } from '@/hooks/useAppStore'
+import { storage } from '@/services/storage-service'
+import { Product } from '@/types/models'
 import Link from 'next/link'
 import { Plus, LogOut } from 'lucide-react'
-import { ThemeToggle } from '@/components/ThemeToggle'
+import { ThemeSwitch } from '@/ui/ThemeSwitch'
 
 export default function Products() {
   const router = useRouter()
@@ -59,7 +59,7 @@ export default function Products() {
             <h1 className="text-3xl font-bold text-blue-600 cursor-pointer">MS Shop</h1>
           </Link>
           <div className="flex items-center gap-4">
-            <ThemeToggle />
+            <ThemeSwitch />
             <button
               onClick={handleLogout}
               className="p-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition"

@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { useAppStore } from '@/store/app'
-import { storage } from '@/lib/storage'
-import { Invoice } from '@/types'
-import { DashboardLayout } from '@/components/layouts/DashboardLayout'
+import { useAppStore } from '@/hooks/useAppStore'
+import { storage } from '@/services/storage-service'
+import { Invoice } from '@/types/models'
+import { DashboardContainer } from '@/ui/DashboardContainer'
 import { FileText } from 'lucide-react'
 
 export default function InvoicesPage() {
@@ -21,7 +21,7 @@ export default function InvoicesPage() {
   }, [router])
 
   return (
-    <DashboardLayout>
+    <DashboardContainer>
       <div>
         <h1 className="text-4xl font-bold mb-8">Invoices</h1>
 
@@ -104,6 +104,6 @@ export default function InvoicesPage() {
           </div>
         </div>
       </div>
-    </DashboardLayout>
+    </DashboardContainer>
   )
 }

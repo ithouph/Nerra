@@ -1,11 +1,11 @@
 'use client'
 
-import { useAppStore } from '@/store/app'
-import { ThemeToggle } from './ThemeToggle'
+import { useAppStore } from '@/hooks/useAppStore'
+import { ThemeSwitch } from './ThemeSwitch'
 import { useEffect, useState } from 'react'
-import { isSupabaseAvailable } from '@/lib/supabase'
+import { isSupabaseAvailable } from '@/services/db-service'
 
-export function TopBar() {
+export function HeaderBar() {
   const { theme } = useAppStore()
   const [online, setOnline] = useState(true)
 
@@ -27,7 +27,7 @@ export function TopBar() {
         <span className="text-sm font-medium">{online ? 'Online' : 'Offline'}</span>
       </div>
 
-      <ThemeToggle />
+      <ThemeSwitch />
     </header>
   )
 }

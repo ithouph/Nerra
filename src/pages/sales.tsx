@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { useAppStore } from '@/store/app'
-import { storage } from '@/lib/storage'
-import { Sale } from '@/types'
-import { DashboardLayout } from '@/components/layouts/DashboardLayout'
+import { useAppStore } from '@/hooks/useAppStore'
+import { storage } from '@/services/storage-service'
+import { Sale } from '@/types/models'
+import { DashboardContainer } from '@/ui/DashboardContainer'
 import { BarChart3 } from 'lucide-react'
 
 export default function SalesPage() {
@@ -24,7 +24,7 @@ export default function SalesPage() {
   }, [router])
 
   return (
-    <DashboardLayout>
+    <DashboardContainer>
       <div>
         <h1 className="text-4xl font-bold mb-8">Sales Tracking</h1>
 
@@ -89,6 +89,6 @@ export default function SalesPage() {
           </div>
         </div>
       </div>
-    </DashboardLayout>
+    </DashboardContainer>
   )
 }

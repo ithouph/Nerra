@@ -1,8 +1,8 @@
 'use client'
 
-import { useAppStore } from '@/store/app'
+import { useAppStore } from '@/hooks/useAppStore'
 
-export function AuthLayout({ children }: { children: React.ReactNode }) {
+export function AuthContainer({ children }: { children: React.ReactNode }) {
   const { theme } = useAppStore()
 
   return (

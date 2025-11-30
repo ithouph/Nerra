@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { useRouter } from 'next/router'
-import { useAppStore } from '@/store/app'
-import { AuthLayout } from '@/components/layouts/AuthLayout'
-import { STORE_TYPES, StoreType } from '@/types'
+import { useAppStore } from '@/hooks/useAppStore'
+import { AuthContainer } from '@/ui/AuthContainer'
+import { STORE_TYPES, StoreType } from '@/types/models'
 import { ChevronRight, Loader2 } from 'lucide-react'
 import { motion } from 'framer-motion'
 
@@ -67,7 +67,7 @@ export default function OnboardingPage() {
   }
 
   return (
-    <AuthLayout>
+    <AuthContainer>
       <div className="w-full max-w-2xl">
         {/* Header */}
         <div className="text-center mb-8">
@@ -219,6 +219,6 @@ export default function OnboardingPage() {
           </motion.div>
         )}
       </div>
-    </AuthLayout>
+    </AuthContainer>
   )
 }

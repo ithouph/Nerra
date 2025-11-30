@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
-import { useAppStore } from '@/store/app'
-import { storage } from '@/lib/storage'
-import { DashboardLayout } from '@/components/layouts/DashboardLayout'
+import { useAppStore } from '@/hooks/useAppStore'
+import { storage } from '@/services/storage-service'
+import { DashboardContainer } from '@/ui/DashboardContainer'
 import { BarChart3, Users, ShoppingCart, AlertCircle } from 'lucide-react'
 import { motion } from 'framer-motion'
 
@@ -37,7 +37,7 @@ export default function DashboardPage() {
   }, [router])
 
   return (
-    <DashboardLayout>
+    <DashboardContainer>
       <div>
         {/* Welcome Section */}
         <div className="mb-8">
@@ -94,6 +94,6 @@ export default function DashboardPage() {
           </ul>
         </div>
       </div>
-    </DashboardLayout>
+    </DashboardContainer>
   )
 }

@@ -1,12 +1,12 @@
-import { useAppStore } from '@/store/app'
-import { DashboardLayout } from '@/components/layouts/DashboardLayout'
+import { useAppStore } from '@/hooks/useAppStore'
+import { DashboardContainer } from '@/ui/DashboardContainer'
 import { Settings, Moon, Sun } from 'lucide-react'
 
 export default function SettingsPage() {
   const { theme, toggleTheme } = useAppStore()
 
   return (
-    <DashboardLayout>
+    <DashboardContainer>
       <div>
         <h1 className="text-4xl font-bold mb-8">Settings</h1>
 
@@ -87,6 +87,6 @@ export default function SettingsPage() {
           </ul>
         </div>
       </div>
-    </DashboardLayout>
+    </DashboardContainer>
   )
 }
