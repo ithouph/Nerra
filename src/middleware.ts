@@ -25,7 +25,14 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL('/app', request.url))
   }
 
-  return NextResponse.next()
+  const response = NextResponse.next()
+  
+  // Debug: Log the token status
+  if (token) {
+    response.headers.set('x-token-status', 'authenticated')
+  }
+  
+  return response
 }
 
 export const config = {

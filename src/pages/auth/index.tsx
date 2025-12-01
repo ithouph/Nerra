@@ -19,7 +19,7 @@ export default function AuthPage() {
     if (token) {
       router.push('/app')
     }
-  }, [router])
+  }, [])
 
   const handleGoogleSignIn = async () => {
     setLoading('google')
@@ -37,29 +37,22 @@ export default function AuthPage() {
     }
   }
 
-  const handleGuestLogin = async () => {
+  const handleGuestLogin = () => {
     setLoading('guest')
     setError(null)
-    try {
-      const guestToken = 'guest_' + Date.now()
-      
-      // Set in localStorage (client-side)
-      localStorage.setItem('auth-token', guestToken)
-      
-      // Set in cookie (server-side middleware)
-      const maxAge = 24 * 60 * 60 // 24 hours in seconds
-      document.cookie = `auth-token=${guestToken}; max-age=${maxAge}; path=/; SameSite=Lax`
-      
-      // Wait for cookie to be set
-      await new Promise(resolve => setTimeout(resolve, 100))
-      
-      // Navigate to dashboard
-      router.push('/app')
-    } catch (err) {
-      console.error('Guest login error:', err)
-      setError('Failed to sign in as guest. Please try again.')
-      setLoading(null)
-    }
+    
+    const guestToken = 'guest_' + Date.now()
+    
+    // Set in localStorage (client-side)
+    localStorage.setItem('auth-token', guestToken)
+    
+    // Set in cookie (server-side middleware)
+    const expiryDate = new Date()
+    expiryDate.setTime(expiryDate.getTime() + (24 * 60 * 60 * 1000))
+    document.cookie = `auth-token=${guestToken}; expires=${expiryDate.toUTCString()}; path=/; SameSite=Lax`
+    
+    // Immediately navigate - next request will have the cookie
+    router.push('/app')
   }
 
   return (
